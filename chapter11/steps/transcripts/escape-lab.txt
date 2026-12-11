@@ -1,0 +1,5 @@
+$ java -cp out EscapeLab
+a listener called from the constructor read the final field limit = 0
+after the constructor returned, limit = 64
+record holding the caller's set, after the caller adds to it: [experimental, search]
+record holding Set.copyOf:  [search]

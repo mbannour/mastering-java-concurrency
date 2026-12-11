@@ -1,0 +1,4 @@
+$ java -cp out AbaLab
+AtomicReference:        compareAndSet(A, C) after A -> B -> A: true
+AtomicStampedReference: compareAndSet(A, C, stamp 0) when the stamp is 2: false
+two threads read 10: CAS(10, 11) -> true, CAS(10, 12) -> false, value 11

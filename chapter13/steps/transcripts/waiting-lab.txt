@@ -1,0 +1,5 @@
+$ java -cp out WaitingLab
+synchronized, interrupted at 0.2 s:              got the monitor after 1.0 s
+lock.tryLock():                                  gave up, lock busy after 0.0 s
+lock.tryLock(300 ms):                            gave up, timed out after 0.3 s
+lock.lockInterruptibly(), interrupted at 0.2 s:  gave up, interrupted after 0.2 s

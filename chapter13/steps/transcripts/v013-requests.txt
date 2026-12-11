@@ -1,0 +1,4 @@
+$ for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} after %{time_total} s\n' http://127.0.0.1:40418/slot-work & done; wait
+200 after 0.104424 s
+200 after 0.104368 s
+200 after 0.203996 s

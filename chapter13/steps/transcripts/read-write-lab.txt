@@ -1,0 +1,10 @@
+$ java -cp out ReadWriteLab
+I hold the read lock.   Another thread can read:  true
+                        Another thread can write: false
+                        I can upgrade to write:   false
+I hold the write lock.  Another thread can read:  false
+                        I can downgrade to read:  true
+After downgrading.      Another thread can read:  true
+                        Another thread can write: false
+Optimistic read, nobody wrote:       still valid: true
+Optimistic read, a write in between: still valid: false

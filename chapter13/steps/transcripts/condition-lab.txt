@@ -1,0 +1,3 @@
+$ java -cp out ConditionLab
+if (full) await():  one slot released to two waiters: used = 2 of 1
+while (full) await(): one slot released to two waiters: used = 1 of 1, one waiter still waiting
