@@ -1,0 +1,3 @@
+connected, sending...
+sent 10 of 41 bytes, one every 200 ms
+reply after 2.0 s: HTTP/1.1 408 Request Timeout

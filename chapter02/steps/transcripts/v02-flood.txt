@@ -1,0 +1,2 @@
+$ head -c 3000000 /dev/zero | tr '\0' 'a' | nc 127.0.0.1 40862 | head -1; echo done
+done

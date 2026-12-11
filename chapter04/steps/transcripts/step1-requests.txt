@@ -1,0 +1,5 @@
+$ curl -sS -w '\n' http://127.0.0.1:39864/version
+0.4
+$ curl -sS -i -X POST http://127.0.0.1:39864/version | grep -E '^(HTTP|Allow)'
+HTTP/1.1 405 Method Not Allowed
+Allow: GET, HEAD

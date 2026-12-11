@@ -1,0 +1,4 @@
+$ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:39424/$(printf 'a%.0s' $(seq 3000))
+414
+$ (printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\n'; for i in $(seq 70); do printf 'X-%s: 1\r\n' $i; done; printf '\r\n') | nc 127.0.0.1 39424 | head -1
+HTTP/1.1 431 Request Header Fields Too Large

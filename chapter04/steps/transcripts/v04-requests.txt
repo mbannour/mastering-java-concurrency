@@ -1,0 +1,6 @@
+$ curl -sS -w '\n' http://127.0.0.1:37848/hello
+Hello World
+$ curl -sS -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:37848/hello
+405
+$ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:37848/nowhere
+404

@@ -1,0 +1,11 @@
+$ java -cp /tmp/chapter04-build.xCWjHC/steps LifecycleLab
+Idle server, then close():
+   run() returned normally
+One silent client connected, then close() twice:
+   the client sees end of stream
+   run() returned normally
+   run() a second time: IllegalStateException
+A handler is waiting (entered: true), then close():
+   the client sees end of stream
+   run() 300 ms later: still running
+   run() once the handler is released: returned normally

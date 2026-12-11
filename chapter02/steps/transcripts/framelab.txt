@@ -1,0 +1,7 @@
+$ java -cp /tmp/chapter02-build.HWJTPX/steps FrameLab
+header, 3-byte body, header, clean end: 103 of 103 fragmentations gave the same frames
+header of 27 bytes, limit 27: accepted
+header of 27 bytes, limit 26: TooLarge
+end of stream before any byte: null (a clean end)
+end of stream inside a header: EOFException (Incomplete header)
+a read that outlasts a 20 ms budget: SocketTimeoutException

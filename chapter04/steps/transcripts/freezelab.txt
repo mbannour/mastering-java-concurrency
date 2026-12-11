@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter04-build.xCWjHC/steps FreezeLab
+same map:       GET /b -> 200   POST /a -> 200
+outer copy:     GET /b -> 404   POST /a -> 200
+Router.build(): GET /b -> 404   POST /a -> 405
+registering GET /a twice: Duplicate route

@@ -1,0 +1,2 @@
+$ echo "$(grep -c 'header over 8192 bytes' chapter02/steps/transcripts/step3-server.txt) refusals logged by the server"
+5 refusals logged by the server

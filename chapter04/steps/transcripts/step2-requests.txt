@@ -1,0 +1,4 @@
+$ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:37914/fail
+500
+$ curl -sS -w '\n' http://127.0.0.1:37914/health
+UP

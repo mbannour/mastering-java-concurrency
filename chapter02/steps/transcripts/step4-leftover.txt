@@ -1,0 +1,4 @@
+$ java -cp /tmp/chapter02-build.HWJTPX/steps Step4Leftover
+The stream holds 2 requests, 81 bytes.
+first call : GET /first HTTP/1.1  (40 bytes)
+second call: nothing. End of stream.
