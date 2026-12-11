@@ -2,38 +2,40 @@
 
 PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
 
-## Block 1
+## Block 1 (PDF page 210)
 
 ```text
- if (!entered.await(3, TimeUnit.SECONDS))
-     throw new AssertionError("checkpoint not reached");
- // inspect state; trigger competing operation
+var entered = new CountDownLatch(1);
+var release = new CountDownLatch(1);
+// Worker: entered.countDown(); release.await();
+// Coordinator:
+try {
+  if (!entered.await(3, TimeUnit.SECONDS))
+      throw new AssertionError("checkpoint not reached");
+  // inspect state; trigger competing operation
+} finally {
+  release.countDown();
+}
 ```
 
-## Block 2
+## Listing 17.1 ConcurrencyTestingLab.java — compiled and run on JDK 21: all groups pass (PDF page 212)
 
 ```text
- release.countDown();
-```
-
-## Block 3
-
-```text
- import java.util.concurrent.*;
- import java.util.concurrent.atomic.*;
- import java.util.*;
- /** Test-only experiments; no fault-injection endpoint in the CLI server. */
- final class ConcurrencyTestingLab {
-   static void check(boolean ok) { if (!ok) throw new AssertionError(); }
-   static Deadline budget() { return Deadline.after(5, TimeUnit.SECONDS); }
-   static ExecutorService executor(boolean virtual) {
-     return virtual ? Executors.newVirtualThreadPerTaskExecutor()
-         : Executors.newFixedThreadPool(4);
-   }
-   static void race(boolean virtual) throws Exception {
-     var counter = new AtomicInteger(100);
-     var barrier = new CyclicBarrier(2);
-     try (var ex = executor(virtual)) {
+  import java.util.concurrent.*;
+  import java.util.concurrent.atomic.*;
+  import java.util.*;
+  /** Test-only experiments; no fault-injection endpoint in the CLI server. */
+  final class ConcurrencyTestingLab {
+    static void check(boolean ok) { if (!ok) throw new AssertionError(); }
+    static Deadline budget() { return Deadline.after(5, TimeUnit.SECONDS); }
+    static ExecutorService executor(boolean virtual) {
+      return virtual ? Executors.newVirtualThreadPerTaskExecutor()
+          : Executors.newFixedThreadPool(4);
+    }
+    static void race(boolean virtual) throws Exception {
+      var counter = new AtomicInteger(100);
+      var barrier = new CyclicBarrier(2);
+      try (var ex = executor(virtual)) {
 
 
 Callable<Void> split = () -> {
@@ -52,7 +54,7 @@ a.get(5, TimeUnit.SECONDS); b.get(5, TimeUnit.SECONDS);
 check(counter.get() == 102);
 ```
 
-## Block 4
+## Block 3 (PDF page 213)
 
 ```text
 var futures = new ArrayList<Future<?>>();
@@ -75,57 +77,57 @@ for (int w=0; w<4; w++) futures.add(ex.submit(() -> {
 for (var f : futures) f.get(20, TimeUnit.SECONDS);
 ```
 
-## Block 5
+## Block 4 (PDF page 213)
 
 ```text
   virtual + ", peak=" + peak.get());
 ```
 
-## Block 6
+## Block 5 (PDF page 214)
 
 ```text
-       var entered = new CountDownLatch(1);
-       var release = new CountDownLatch(1);
-       var calls = new AtomicInteger();
-       var route = bulk.protect(r -> {
-         if (calls.incrementAndGet()==1) {
-           entered.countDown();
-           try { check(release.await(5, TimeUnit.SECONDS)); }
-           catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new
-                 IllegalStateException(e); }
-           throw new IllegalStateException("injected failure");
-         }
-         return HttpResponse.text(200,"OK","recovered");
-       });
-       var router = new Router.Builder().metrics(metrics).add("GET","/fault",route).build();
-       try (var server = new DeadlineServer(0,router,2,4,2000,10000);
-       var ex = Executors.newSingleThreadExecutor()) {
-         var loop = CancellationTest.start(server);
-         try {
-           var first = ex.submit(() -> CacheTest.request(server,"/fault"));
-           check(entered.await(3,TimeUnit.SECONDS));
-           check(bulk.available()==0);
-           check(CacheTest.request(server,"/fault").contains("503"));
-           release.countDown();
-           check(first.get(5,TimeUnit.SECONDS).contains("500"));
-           check(CacheTest.request(server,"/fault").contains("recovered"));
-           var s=metrics.snapshot();
-           check(s.started()==3 && s.completed()==3 && s.active()==0 && s.failed()==2);
-           check(bulk.available()==1 && bulk.rejected()==1);
-         } finally { release.countDown(); server.beginDrain(); }
-         loop.get(5,TimeUnit.SECONDS);
-         check(server.awaitTermination(5,TimeUnit.SECONDS));
-       }
-       System.out.println("PASS real TCP injected failure, overload, permit and metrics recovery");
-     }
-     public static void main(String[] args) throws Exception {
-       for (boolean v : new boolean[]{false,true}) { race(v); phases(v); }
-       fault();
-     }
- }
+        var entered = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var calls = new AtomicInteger();
+        var route = bulk.protect(r -> {
+          if (calls.incrementAndGet()==1) {
+            entered.countDown();
+            try { check(release.await(5, TimeUnit.SECONDS)); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new
+                  IllegalStateException(e); }
+            throw new IllegalStateException("injected failure");
+          }
+          return HttpResponse.text(200,"OK","recovered");
+        });
+        var router = new Router.Builder().metrics(metrics).add("GET","/fault",route).build();
+        try (var server = new DeadlineServer(0,router,2,4,2000,10000);
+        var ex = Executors.newSingleThreadExecutor()) {
+          var loop = CancellationTest.start(server);
+          try {
+            var first = ex.submit(() -> CacheTest.request(server,"/fault"));
+            check(entered.await(3,TimeUnit.SECONDS));
+            check(bulk.available()==0);
+            check(CacheTest.request(server,"/fault").contains("503"));
+            release.countDown();
+            check(first.get(5,TimeUnit.SECONDS).contains("500"));
+            check(CacheTest.request(server,"/fault").contains("recovered"));
+            var s=metrics.snapshot();
+            check(s.started()==3 && s.completed()==3 && s.active()==0 && s.failed()==2);
+            check(bulk.available()==1 && bulk.rejected()==1);
+          } finally { release.countDown(); server.beginDrain(); }
+          loop.get(5,TimeUnit.SECONDS);
+          check(server.awaitTermination(5,TimeUnit.SECONDS));
+        }
+        System.out.println("PASS real TCP injected failure, overload, permit and metrics recovery");
+      }
+      public static void main(String[] args) throws Exception {
+        for (boolean v : new boolean[]{false,true}) { race(v); phases(v); }
+        fault();
+      }
+  }
 ```
 
-## Block 7
+## Listing 17.2 SplitUpdate.java — requires the JCStress harness; not executed for this edition (PDF page 215)
 
 ```text
 package loomlab;
@@ -147,7 +149,7 @@ public class SplitUpdate {
 }
 ```
 
-## Block 8
+## Block 7 (PDF page 215)
 
 ```text
 PASS controlled split update and atomic repair: false
@@ -157,11 +159,11 @@ PASS 100 phased rounds, 400 admissions, capacity and cleanup: true, peak=2
 PASS real TCP injected failure, overload, permit and metrics recovery
 ```
 
-## Block 9
+## Block 8 (PDF page 216)
 
 ```text
- bash run-tests.sh
- mkdir -p build
- javac --release 21 -Xlint:all -d build src/*.java
- java -cp build ConcurrencyTestingLab
+  bash run-tests.sh
+  mkdir -p build
+  javac --release 21 -Xlint:all -d build src/*.java
+  java -cp build ConcurrencyTestingLab
 ```

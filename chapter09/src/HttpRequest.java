@@ -13,8 +13,8 @@ record HttpRequest(String method, String target,
   HttpRequest {
 
 
-      headers = Map.copyOf(headers);
-      body = body.clone();
-    }
-    @Override public byte[] body() { return body.clone(); }
-}
+       headers = Map.copyOf(headers);
+       body = body.clone();
+     }
+     @Override public byte[] body() { return body.clone(); }
+ }

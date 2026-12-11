@@ -1,8 +1,8 @@
-# Chapter 26 — Architecture Evaluation, Production Deployment
+# Chapter 26 — Architecture Evaluation, Production Deployment and the Concurrency Engineering Reference
 
 PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
 
-## Block 1
+## Block 1 (PDF page 313)
 
 ```text
                      mkdir -p build
@@ -11,7 +11,7 @@ PDF-derived code-like blocks, commands and output in manuscript order. Some bloc
                      bash run-tests.sh
 ```
 
-## Block 2
+## Block 2 (PDF page 315)
 
 ```text
 jcmd -l
@@ -22,9 +22,9 @@ jfr summary incident.jfr
 
 
 
-                                                  stop                    force if
-     ready,              withdraw                                                                  verify
-                                                admission,                 grace
-    serving              readiness                                                              termination
-                                                  drain                   expires
+                                                   stop                    force if
+      ready,              withdraw                                                                  verify
+                                                 admission,                 grace
+     serving              readiness                                                              termination
+                                                   drain                   expires
 ```

@@ -1,5 +1,9 @@
-# Chapter 25 — Building a Production-Oriented Virtual-Thread Web
+# Chapter 25 — Building a Production-Oriented Virtual-Thread Web Container
 
-See [the recovered manuscript listings](listings.md). The `src/` directory, when present, contains automatically recovered complete-looking Java type declarations. Dependencies, intentional failure examples, preview flags, and PDF extraction artifacts still require review. No successful compilation or tests are asserted.
+See [the recovered manuscript listings](listings.md). The following Java declarations were recovered automatically from the PDF; additional files or earlier chapter dependencies may be needed. They have not been independently compiled or tested.
+
+- [Endpoint.java](src/Endpoint.java)
+- [Filter.java](src/Filter.java)
+- [Context.java](src/Context.java)
 
 Copyright © 2026 Mohamed Ali Bannour. All rights reserved.

@@ -2,7 +2,7 @@
 
 PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
 
-## Block 1
+## Listing 20.1 ReactorServer.java — compiled on JDK 21; exercised by ReactorTest (PDF page 245)
 
 ```text
 import java.io.*;
@@ -24,55 +24,55 @@ public final class ReactorServer implements AutoCloseable {
   private int active;
 
 
- private final ThreadPoolExecutor workers;
- private final Semaphore reservations;
- private final ArrayBlockingQueue<Completion> completions;
- private final Callable<String> work;
- private final Object mailbox = new Object();
- private final AtomicInteger stale = new AtomicInteger();
- private record Completion(SelectionKey key, HttpResponse response, boolean head) {}
- int staleCompletions() { return stale.get(); }
- int availableReservations() { return reservations.availablePermits(); }
- private static final class Connection {
-   final ByteBuffer input=ByteBuffer.allocate(HttpParser.HEADER_LIMIT);
-   final long start=System.nanoTime();
-   int scanned, tail;
-   ByteBuffer output;
- }
- ReactorServer(int port,int capacity,long millis,int threads,int queue,
-     Callable<String> work) throws IOException {
-   if(threads<=0 || queue<=0) throw new IllegalArgumentException();
-   this.work=Objects.requireNonNull(work);
-   int slots=Math.addExact(threads,queue);
-   reservations=new Semaphore(slots);
-   completions=new ArrayBlockingQueue<>(slots);
-   if(capacity<=0 || millis<=0) throw new IllegalArgumentException();
-   this.capacity=capacity; budget=TimeUnit.MILLISECONDS.toNanos(millis);
-   selector=Selector.open();
-   try {
-     listener=ServerSocketChannel.open();
-     try {
-       listener.configureBlocking(false);
-       listener.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(),port),50);
-       listener.register(selector,SelectionKey.OP_ACCEPT);
-     } catch(IOException | RuntimeException e) { listener.close(); throw e; }
-   } catch(IOException | RuntimeException e) { selector.close(); throw e; }
-   workers=new ThreadPoolExecutor(threads,threads,0,TimeUnit.SECONDS,
-     new ArrayBlockingQueue<>(queue),Thread.ofPlatform().name("reactor-work-",0).factory(),
-       new ThreadPoolExecutor.AbortPolicy());
- }
- int port() throws IOException { return ((InetSocketAddress)listener.getLocalAddress()).getPort(
-       ); }
- private void accept() throws IOException {
-   // Bound each accept batch so new connections cannot monopolize the loop.
-   for(int i=0;i<16;i++) {
-     SocketChannel channel=listener.accept();
-     if(channel==null) return;
-     boolean registered=false;
-     try {
-       if(active<capacity) {
-         channel.configureBlocking(false);
-         channel.register(selector,SelectionKey.OP_READ,new Connection());
+  private final ThreadPoolExecutor workers;
+  private final Semaphore reservations;
+  private final ArrayBlockingQueue<Completion> completions;
+  private final Callable<String> work;
+  private final Object mailbox = new Object();
+  private final AtomicInteger stale = new AtomicInteger();
+  private record Completion(SelectionKey key, HttpResponse response, boolean head) {}
+  int staleCompletions() { return stale.get(); }
+  int availableReservations() { return reservations.availablePermits(); }
+  private static final class Connection {
+    final ByteBuffer input=ByteBuffer.allocate(HttpParser.HEADER_LIMIT);
+    final long start=System.nanoTime();
+    int scanned, tail;
+    ByteBuffer output;
+  }
+  ReactorServer(int port,int capacity,long millis,int threads,int queue,
+      Callable<String> work) throws IOException {
+    if(threads<=0 || queue<=0) throw new IllegalArgumentException();
+    this.work=Objects.requireNonNull(work);
+    int slots=Math.addExact(threads,queue);
+    reservations=new Semaphore(slots);
+    completions=new ArrayBlockingQueue<>(slots);
+    if(capacity<=0 || millis<=0) throw new IllegalArgumentException();
+    this.capacity=capacity; budget=TimeUnit.MILLISECONDS.toNanos(millis);
+    selector=Selector.open();
+    try {
+      listener=ServerSocketChannel.open();
+      try {
+        listener.configureBlocking(false);
+        listener.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(),port),50);
+        listener.register(selector,SelectionKey.OP_ACCEPT);
+      } catch(IOException | RuntimeException e) { listener.close(); throw e; }
+    } catch(IOException | RuntimeException e) { selector.close(); throw e; }
+    workers=new ThreadPoolExecutor(threads,threads,0,TimeUnit.SECONDS,
+      new ArrayBlockingQueue<>(queue),Thread.ofPlatform().name("reactor-work-",0).factory(),
+        new ThreadPoolExecutor.AbortPolicy());
+  }
+  int port() throws IOException { return ((InetSocketAddress)listener.getLocalAddress()).getPort(
+        ); }
+  private void accept() throws IOException {
+    // Bound each accept batch so new connections cannot monopolize the loop.
+    for(int i=0;i<16;i++) {
+      SocketChannel channel=listener.accept();
+      if(channel==null) return;
+      boolean registered=false;
+      try {
+        if(active<capacity) {
+          channel.configureBlocking(false);
+          channel.register(selector,SelectionKey.OP_READ,new Connection());
 
 
     active++; registered=true;
@@ -80,7 +80,7 @@ public final class ReactorServer implements AutoCloseable {
 } finally { if(!registered) channel.close(); }
 ```
 
-## Block 2
+## Block 2 (PDF page 247)
 
 ```text
  c.tail=(c.tail<<8)|(c.input.get(c.scanned++)&255);
@@ -90,7 +90,7 @@ public final class ReactorServer implements AutoCloseable {
  }
 ```
 
-## Block 3
+## Block 3 (PDF page 247)
 
 ```text
  // Parser reads memory only, never the nonblocking socket.
@@ -106,80 +106,80 @@ public final class ReactorServer implements AutoCloseable {
  };
 ```
 
-## Block 4
+## Block 4 (PDF page 247)
 
 ```text
    ↪  throws
  IOException {
 ```
 
-## Block 5
+## Block 5 (PDF page 248)
 
 ```text
-    if(!reservations.tryAcquire()) {
-      respond(key,(Connection)key.attachment(),busy(),head); return;
-    }
-    key.interestOps(0);
-    try {
-      workers.execute(()-> {
-        HttpResponse response=HttpResponse.text(500,"Internal Server Error","");
-        try {
-          String value=Objects.requireNonNull(work.call());
-          if(value.length()<=4096) response=HttpResponse.text(200,"OK",value);
-        } catch(InterruptedException e) { Thread.currentThread().interrupt(); }
-        catch(Exception e) { /* isolate application failure */ }
-        finally {
-          synchronized(mailbox) {
-            if(!stopping) {
-              // One reserved slot per completion; offer cannot fail in a live loop.
-              if(!completions.offer(new Completion(key,response,head)))
-                  throw new AssertionError("completion capacity invariant");
-              selector.wakeup();
-            }
-          }
-        }
-      });
-    } catch(RejectedExecutionException e) {
-      reservations.release();
-      respond(key,(Connection)key.attachment(),busy(),head);
-    }
-  }
-  private static HttpResponse busy() {
-    return HttpResponse.text(503,"Service Unavailable","Busy");
-  }
-  private void drainCompletions() throws IOException {
-    // Bound each batch even if workers continuously publish.
-    for(int i=0;i<16;i++) {
-      Completion done=completions.poll();
-      if(done==null) return;
-      reservations.release();
-      var key=done.key();
-      if(!key.isValid() || !(key.attachment() instanceof Connection c)) {
-        stale.incrementAndGet(); continue;
-      }
-      if(System.nanoTime()-c.start>=budget) {
-        stale.incrementAndGet(); discard(key); continue;
-      }
-      try { respond(key,c,done.response(),done.head()); }
-      catch(IOException e) { discard(key); }
-    }
-  }
-  /** One bounded write attempt; position remains authoritative. */
+     if(!reservations.tryAcquire()) {
+       respond(key,(Connection)key.attachment(),busy(),head); return;
+     }
+     key.interestOps(0);
+     try {
+       workers.execute(()-> {
+         HttpResponse response=HttpResponse.text(500,"Internal Server Error","");
+         try {
+           String value=Objects.requireNonNull(work.call());
+           if(value.length()<=4096) response=HttpResponse.text(200,"OK",value);
+         } catch(InterruptedException e) { Thread.currentThread().interrupt(); }
+         catch(Exception e) { /* isolate application failure */ }
+         finally {
+           synchronized(mailbox) {
+             if(!stopping) {
+               // One reserved slot per completion; offer cannot fail in a live loop.
+               if(!completions.offer(new Completion(key,response,head)))
+                   throw new AssertionError("completion capacity invariant");
+               selector.wakeup();
+             }
+           }
+         }
+       });
+     } catch(RejectedExecutionException e) {
+       reservations.release();
+       respond(key,(Connection)key.attachment(),busy(),head);
+     }
+   }
+   private static HttpResponse busy() {
+     return HttpResponse.text(503,"Service Unavailable","Busy");
+   }
+   private void drainCompletions() throws IOException {
+     // Bound each batch even if workers continuously publish.
+     for(int i=0;i<16;i++) {
+       Completion done=completions.poll();
+       if(done==null) return;
+       reservations.release();
+       var key=done.key();
+       if(!key.isValid() || !(key.attachment() instanceof Connection c)) {
+         stale.incrementAndGet(); continue;
+       }
+       if(System.nanoTime()-c.start>=budget) {
+         stale.incrementAndGet(); discard(key); continue;
+       }
+       try { respond(key,c,done.response(),done.head()); }
+       catch(IOException e) { discard(key); }
+     }
+   }
+   /** One bounded write attempt; position remains authoritative. */
 ```
 
-## Block 6
+## Block 6 (PDF page 249)
 
 ```text
   ↪   IOException {
 ```
 
-## Block 7
+## Block 7 (PDF page 249)
 
 ```text
      ↪   started/closed");
 ```
 
-## Block 8
+## Block 8 (PDF page 249)
 
 ```text
 while(!stopping) {
@@ -204,56 +204,68 @@ while(!stopping) {
 }
 ```
 
-## Block 9
+## Block 9 (PDF page 249)
 
 ```text
 for(var key:selector.keys()) discard(key);
 ```
 
-## Block 10
+## Block 10 (PDF page 249)
 
 ```text
 try { selector.close(); } finally { terminated.countDown(); }
 ```
 
-## Block 11
+## Block 11 (PDF page 249)
 
 ```text
    terminated.await(time,unit); }
 
 
-   boolean awaitWorkers(long time,TimeUnit unit) throws InterruptedException { return workers.awaitTermination(time,unit); }
-   public static void main(String[] args) throws Exception {
-     try(var server=new ReactorServer(args.length==0?8080:Integer.parseInt(args[0]),128,5000,2,4,
-         ()->{Thread.sleep(100);return "Work done";})) {
-       System.out.println("Reactor loopback port "+server.port());
-       server.run();
-     }
-   }
+    boolean awaitWorkers(long time,TimeUnit unit) throws InterruptedException { return workers.awaitTermination(time,unit); }
+    public static void main(String[] args) throws Exception {
+      try(var server=new ReactorServer(args.length==0?8080:Integer.parseInt(args[0]),128,5000,2,4,
+          ()->{Thread.sleep(100);return "Work done";})) {
+        System.out.println("Reactor loopback port "+server.port());
+        server.run();
+      }
+    }
+}
 ```
 
-## Block 12
+## Block 12 (PDF page 250)
 
 ```text
- static void check(boolean b) { if(!b) throw new AssertionError(); }
- static String req(int port,String path) throws Exception {
-   return NioTest.request(port,"GET "+path+" HTTP/1.1\r\nHost: localhost\r\n\r\n");
- }
- static Socket send(int port) throws Exception {
-   Socket s=NioTest.connect(port);
-   NioTest.send(s,"GET /work HTTP/1.1\r\nHost: localhost\r\n\r\n");
-   return s;
- }
+PASS reactor offload, health progress, bounded rejection and failure recovery
+PASS expired connection retains reservation until late completion is discarded
 ```
 
-## Block 13
+## Listing 20.2 ReactorTest.java — compiled and run on JDK 21: all groups pass (PDF page 250)
+
+```text
+import java.net.Socket;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+final class ReactorTest {
+  static void check(boolean b) { if(!b) throw new AssertionError(); }
+  static String req(int port,String path) throws Exception {
+    return NioTest.request(port,"GET "+path+" HTTP/1.1\r\nHost: localhost\r\n\r\n");
+  }
+  static Socket send(int port) throws Exception {
+    Socket s=NioTest.connect(port);
+    NioTest.send(s,"GET /work HTTP/1.1\r\nHost: localhost\r\n\r\n");
+    return s;
+  }
+```
+
+## Block 14 (PDF page 251)
 
 ```text
 check(System.nanoTime()-start<TimeUnit.SECONDS.toNanos(3));
 Thread.sleep(1);
 ```
 
-## Block 14
+## Block 15 (PDF page 251)
 
 ```text
 int n=calls.incrementAndGet(); entered.countDown();
@@ -262,7 +274,7 @@ if(n==3) throw new IllegalStateException("injected");
 return "Work done";
 ```
 
-## Block 15
+## Block 16 (PDF page 251)
 
 ```text
 int port=server.port(); var loop=executor.submit(()->{server.run();return null;});
@@ -283,19 +295,19 @@ try(var first=send(port)) {
 loop.get(5,TimeUnit.SECONDS); check(server.awaitWorkers(3,TimeUnit.SECONDS));
 ```
 
-## Block 16
+## Block 17 (PDF page 251)
 
 ```text
     ↪  recovery");
 ```
 
-## Block 17
+## Block 18 (PDF page 251)
 
 ```text
 entered.countDown(); release.await(); return "late";
 ```
 
-## Block 18
+## Block 19 (PDF page 251)
 
 ```text
 int port=server.port(); var loop=executor.submit(()->{server.run();return null;});
@@ -307,12 +319,26 @@ try(var first=send(port)) {
   until(()->server.staleCompletions()==1);
 
 
-         check(server.availableReservations()==2);
-         check(req(port,"/health").endsWith("UP"));
-       } finally { release.countDown();server.close(); }
-       loop.get(5,TimeUnit.SECONDS);check(server.awaitWorkers(3,TimeUnit.SECONDS));
+          check(server.availableReservations()==2);
+          check(req(port,"/health").endsWith("UP"));
+        } finally { release.countDown();server.close(); }
+        loop.get(5,TimeUnit.SECONDS);check(server.awaitWorkers(3,TimeUnit.SECONDS));
+     }
+     System.out.println("PASS expired connection retains reservation until late completion is discarded");
     }
-    System.out.println("PASS expired connection retains reservation until late completion is discarded");
-   }
-   public static void main(String[] args) throws Exception { overload(); stale(); }
+    public static void main(String[] args) throws Exception { overload(); stale(); }
+}
+```
+
+## Block 20 (PDF page 252)
+
+```text
+javac --release 21 -Xlint:all -d build src/*.java
+java -cp build ReactorServer 8080
+# In another terminal:
+curl -i http://localhost:8080/work
+curl -i http://localhost:8080/health
+# Stop the server before running the standalone tests:
+java -cp build ReactorTest
+bash run-tests.sh
 ```

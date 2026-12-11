@@ -1,19 +1,19 @@
 import java.util.*;
 
-final class Router {
-  @FunctionalInterface interface Handler {
-    HttpResponse handle(HttpRequest request);
-  }
-  private final Map<String, Map<String, Handler>> routes;
-  private Router(Map<String, Map<String, Handler>> source) {
-    var copy = new HashMap<String, Map<String, Handler>>();
-    source.forEach((path, methods) -> copy.put(path, Map.copyOf(methods)));
-    routes = Map.copyOf(copy);
-  }
-  static final class Builder {
-    private final Map<String, Map<String, Handler>> routes = new HashMap<>();
-    Builder add(String method, String path, Handler handler) {
-      Objects.requireNonNull(handler);
+ final class Router {
+   @FunctionalInterface interface Handler {
+     HttpResponse handle(HttpRequest request);
+   }
+   private final Map<String, Map<String, Handler>> routes;
+   private Router(Map<String, Map<String, Handler>> source) {
+     var copy = new HashMap<String, Map<String, Handler>>();
+     source.forEach((path, methods) -> copy.put(path, Map.copyOf(methods)));
+     routes = Map.copyOf(copy);
+   }
+   static final class Builder {
+     private final Map<String, Map<String, Handler>> routes = new HashMap<>();
+     Builder add(String method, String path, Handler handler) {
+       Objects.requireNonNull(handler);
 
 
         if (!HttpParser.token(method) || !path.matches("/[A-Za-z0-9/_-]*"))

@@ -5,14 +5,14 @@ PDF-derived code-like blocks, commands and output in manuscript order. Some bloc
 ## Block 1
 
 ```text
-  private int handled = 0;
+   private int handled = 0;
 
-  void onRequest() {
-      handled++;                      // one statement: surely atomic?
-  }
+   void onRequest() {
+       handled++;                      // one statement: surely atomic?
+   }
 ```
 
-## Block 2
+## Block 2 (PDF page 73)
 
 ```text
        Acceptor thread                    guard and active set                     Worker thread
@@ -48,48 +48,55 @@ PDF-derived code-like blocks, commands and output in manuscript order. Some bloc
                                                                   notifyAll()
 ```
 
-## Block 3
+## Listing 5.1 ConcurrentServer.java — compiled on JDK 21; exercised by ConcurrentTest (PDF page 74)
 
 ```text
- private final ServerSocket listener;
- private final Router router;
- private final int limit;
- private final Object guard = new Object();
- private final Set<Socket> active = new HashSet<>();
- private final AtomicLong admitted = new AtomicLong();
- private final AtomicLong rejected = new AtomicLong();
- private boolean started, closed;
- ConcurrentServer(int port, Router router, int limit) throws IOException {
-   if (limit <= 0) throw new IllegalArgumentException("limit");
-   this.router = Objects.requireNonNull(router);
-   this.limit = limit;
-   listener = new ServerSocket(port, 50, InetAddress.getLoopbackAddress());
- }
- int port() { return listener.getLocalPort(); }
- long admitted() { return admitted.get(); }
- long rejected() { return rejected.get(); }
- int active() { synchronized (guard) { return active.size(); } }
- void run() throws IOException {
-   synchronized (guard) {
-     if (started || closed) throw new IllegalStateException();
-     started = true;
-   }
-   try {
-     while (true) {
-       Socket socket;
-       try { socket = listener.accept(); }
-       catch (SocketException e) {
-         synchronized (guard) { if (closed) return; }
-         throw e;
-       }
-       boolean handedOff = false;
-       try {
-         synchronized (guard) {
-           if (closed) return;
-           if (active.size() >= limit) {
-             rejected.incrementAndGet();
-           } else {
-             active.add(socket);
+import java.io.*;
+import java.net.*;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
+/** Bounded platform-thread-per-connection teaching server. */
+final class ConcurrentServer implements AutoCloseable {
+  private final ServerSocket listener;
+  private final Router router;
+  private final int limit;
+  private final Object guard = new Object();
+  private final Set<Socket> active = new HashSet<>();
+  private final AtomicLong admitted = new AtomicLong();
+  private final AtomicLong rejected = new AtomicLong();
+  private boolean started, closed;
+  ConcurrentServer(int port, Router router, int limit) throws IOException {
+    if (limit <= 0) throw new IllegalArgumentException("limit");
+    this.router = Objects.requireNonNull(router);
+    this.limit = limit;
+    listener = new ServerSocket(port, 50, InetAddress.getLoopbackAddress());
+  }
+  int port() { return listener.getLocalPort(); }
+  long admitted() { return admitted.get(); }
+  long rejected() { return rejected.get(); }
+  int active() { synchronized (guard) { return active.size(); } }
+  void run() throws IOException {
+    synchronized (guard) {
+      if (started || closed) throw new IllegalStateException();
+      started = true;
+    }
+    try {
+      while (true) {
+        Socket socket;
+        try { socket = listener.accept(); }
+        catch (SocketException e) {
+          synchronized (guard) { if (closed) return; }
+          throw e;
+        }
+        boolean handedOff = false;
+        try {
+          synchronized (guard) {
+            if (closed) return;
+            if (active.size() >= limit) {
+              rejected.incrementAndGet();
+            } else {
+              active.add(socket);
 
 
         try {
@@ -109,7 +116,7 @@ PDF-derived code-like blocks, commands and output in manuscript order. Some bloc
 }
 ```
 
-## Block 4
+## Block 4 (PDF page 75)
 
 ```text
 synchronized (guard) {
@@ -118,7 +125,7 @@ synchronized (guard) {
 }
 ```
 
-## Block 5
+## Block 5 (PDF page 75)
 
 ```text
 while (!active.isEmpty()) {
@@ -129,7 +136,7 @@ while (!active.isEmpty()) {
 return true;
 ```
 
-## Block 6
+## Block 6 (PDF page 75)
 
 ```text
 if (closed) return;
@@ -144,56 +151,57 @@ for (Socket s : active) {
 if (failure != null) throw failure;
 
 
-       }
-   }
+        }
+    }
+}
 ```
 
-## Block 7
+## Block 7 (PDF page 77)
 
 ```text
 bash run-tests.sh to execute all labs and regressions. Use jcmd -l to find the JVM, then jcmd PID
 ```
 
-## Block 8
+## Listing 5.2 ConcurrentTest.java — compiled and run on JDK 21: all groups pass (PDF page 78)
 
 ```text
-import java.net.*;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicInteger;
-public class ConcurrentTest {
-  static void check(boolean ok, String m) { if (!ok) throw new AssertionError(m); }
-  static FutureTask<Void> start(ConcurrentServer server) {
-    var task = new FutureTask<Void>(() -> { server.run(); return null; });
-    Thread.ofPlatform().daemon().start(task); return task;
-  }
-  static void send(Socket s, String path) throws Exception {
-    s.getOutputStream().write(("GET " + path + " HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
-  }
-  @SuppressWarnings("try")
-  public static void main(String[] args) throws Exception {
-    var entered = new CountDownLatch(1); var release = new CountDownLatch(1);
-    var router = new Router.Builder().add("GET", "/gate", r -> {
-      entered.countDown();
-      try { if (!release.await(8, TimeUnit.SECONDS)) throw new AssertionError("gate timeout"); }
-      catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-      return HttpResponse.text(200,"OK","gate");
-    }).add("GET","/health",r -> HttpResponse.text(200,"OK","UP")).build();
-    try (var server = new ConcurrentServer(0, router, 2)) {
-      var loop = start(server);
-      try (var slow = ServerTest.connect(server.port())) {
-        send(slow,"/gate"); check(entered.await(3,TimeUnit.SECONDS),"entered");
-        try (var fast = ServerTest.connect(server.port())) {
-          send(fast,"/health");
-          check(new
-              String(fast.getInputStream().readAllBytes(),StandardCharsets.US_ASCII). ⌋ contains("200 OK"),"fast response");
-        }
-        check(release.getCount()==1,"slow still blocked");
-        System.out.println("PASS fast HTTP response while slow handler remains blocked");
-        server.close(); check(slow.getInputStream().read()==-1,"closed active socket");
-        loop.get(3,TimeUnit.SECONDS);
-        check(!server.awaitDrained(20,TimeUnit.MILLISECONDS),"handler still active");
-      } finally { release.countDown(); }
+ import java.net.*;
+ import java.nio.charset.StandardCharsets;
+ import java.util.concurrent.*;
+ import java.util.concurrent.atomic.AtomicInteger;
+ public class ConcurrentTest {
+   static void check(boolean ok, String m) { if (!ok) throw new AssertionError(m); }
+   static FutureTask<Void> start(ConcurrentServer server) {
+     var task = new FutureTask<Void>(() -> { server.run(); return null; });
+     Thread.ofPlatform().daemon().start(task); return task;
+   }
+   static void send(Socket s, String path) throws Exception {
+     s.getOutputStream().write(("GET " + path + " HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+   }
+   @SuppressWarnings("try")
+   public static void main(String[] args) throws Exception {
+     var entered = new CountDownLatch(1); var release = new CountDownLatch(1);
+     var router = new Router.Builder().add("GET", "/gate", r -> {
+       entered.countDown();
+       try { if (!release.await(8, TimeUnit.SECONDS)) throw new AssertionError("gate timeout"); }
+       catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+       return HttpResponse.text(200,"OK","gate");
+     }).add("GET","/health",r -> HttpResponse.text(200,"OK","UP")).build();
+     try (var server = new ConcurrentServer(0, router, 2)) {
+       var loop = start(server);
+       try (var slow = ServerTest.connect(server.port())) {
+         send(slow,"/gate"); check(entered.await(3,TimeUnit.SECONDS),"entered");
+         try (var fast = ServerTest.connect(server.port())) {
+           send(fast,"/health");
+           check(new
+               String(fast.getInputStream().readAllBytes(),StandardCharsets.US_ASCII). ⌋ contains("200 OK"),"fast response");
+         }
+         check(release.getCount()==1,"slow still blocked");
+         System.out.println("PASS fast HTTP response while slow handler remains blocked");
+         server.close(); check(slow.getInputStream().read()==-1,"closed active socket");
+         loop.get(3,TimeUnit.SECONDS);
+         check(!server.awaitDrained(20,TimeUnit.MILLISECONDS),"handler still active");
+       } finally { release.countDown(); }
 
 
          check(server.awaitDrained(3,TimeUnit.SECONDS),"drained");

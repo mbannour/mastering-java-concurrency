@@ -5,27 +5,27 @@ PDF-derived code-like blocks, commands and output in manuscript order. Some bloc
 ## Block 1
 
 ```text
-  static final ThreadLocal<String> USER = new ThreadLocal<>();
+   static final ThreadLocal<String> USER = new ThreadLocal<>();
 
-  void handle(Request r) {
-      USER.set(r.user());
-      process();                      // logs, downstream calls, all read USER.get()
+   void handle(Request r) {
+       USER.set(r.user());
+       process();                      // logs, downstream calls, all read USER.get()
+   }
+```
+
+## Block 2 (PDF page 294)
+
+```text
+  var local = new ThreadLocal<String>();
+  local.set("request-A");
+  try {
+    handle();
+  } finally {
+    local.remove();
   }
 ```
 
-## Block 2
-
-```text
- var local = new ThreadLocal<String>();
- local.set("request-A");
- try {
-   handle();
- } finally {
-   local.remove();
- }
-```
-
-## Block 3
+## Block 3 (PDF page 295)
 
 ```text
 private static final ScopedValue<String> ID = ScopedValue.newInstance();
@@ -35,7 +35,7 @@ ScopedValue.where(ID, "request-A").run(() -> {
 });
 ```
 
-## Block 4
+## Listing 24.1 Context21.java — Java 21 preview API; compiled and run on JDK 21 with --enable-preview (PDF page 297)
 
 ```text
 import java.util.concurrent.StructuredTaskScope;
@@ -66,36 +66,45 @@ public class Context21 {
     check(!ID.isBound());
 
 
-       System.out.println("PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation");
-   }
+        System.out.println("PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation");
+    }
+}
 ```
 
-## Block 5
+## Block 5 (PDF page 298)
 
 ```text
- private static final ScopedValue<String> ID = ScopedValue.newInstance();
- public static void main(String[] args) {
-   ScopedValue.where(ID,"request-A").run(() -> System.out.println(ID.get()));
-   if (ID.isBound()) throw new AssertionError();
- }
+mkdir -p out21
+javac --enable-preview --release 21 -d out21 preview/java21/Context21.java
+java --enable-preview -cp out21 Context21
 ```
 
-## Block 6
+## Listing 24.2 ScopedStable25.java — requires JDK 25; not executed for this edition (PDF page 298)
 
 ```text
-   java -cp out25 ScopedStable25
+public class ScopedStable25 {
+  private static final ScopedValue<String> ID = ScopedValue.newInstance();
+  public static void main(String[] args) {
+    ScopedValue.where(ID,"request-A").run(() -> System.out.println(ID.get()));
+    if (ID.isBound()) throw new AssertionError();
+  }
+}
+javac --release 25 -d out25 preview/java25/ScopedStable25.java
+    java -cp out25 ScopedStable25
 ```
 
-## Block 7
+## Block 7 (PDF page 298)
 
 ```text
- var a = scope.fork(ID::get);
- var b = scope.fork(ID::get);
- scope.join();
- // Both results share the captured binding.
+try (var scope = StructuredTaskScope.open()) {
+  var a = scope.fork(ID::get);
+  var b = scope.fork(ID::get);
+  scope.join();
+  // Both results share the captured binding.
+}
 ```
 
-## Block 8
+## Listing 24.3 ContextServer.java — compiled on JDK 21; no test class in the manuscript exercises it directly (PDF page 299)
 
 ```text
 import java.util.UUID;
@@ -144,6 +153,26 @@ public final class ContextServer {
       server.run();
 
 
-       }
-   }
+        }
+    }
+}
+```
+
+## Block 9 (PDF page 300)
+
+```text
+PASS pooled ThreadLocal leak reproduced and removed
+PASS inheritable context creation snapshot and opt-out
+PASS TCP concurrent request correlation and isolation
+PASS TCP context failure and subsequent recovery
+PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation
+```
+
+## Block 10 (PDF page 300)
+
+```text
+bash run-tests.sh
+mkdir -p build
+javac --release 21 -Xlint:all -d build src/*.java
+java -cp build ContextServer 8080
 ```

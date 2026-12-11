@@ -5,36 +5,36 @@ PDF-derived code-like blocks, commands and output in manuscript order. Some bloc
 ## Block 1
 
 ```text
-                                                     29
+                                                      29
 
 
 
-PREDICT
+ PREDICT
 
-GET /hello exists; POST /hello does not. GET /missing does not exist. What should the server return?
-A known method disallowed on an existing resource produces 405 and an Allow field; an unknown
-resource produces 404 [2]. Our restricted server does not implement full method recognition and 501
-semantics. HEAD may fall back to GET with response content suppressed by the serializer.
+ GET /hello exists; POST /hello does not. GET /missing does not exist. What should the server return?
+ A known method disallowed on an existing resource produces 405 and an Allow field; an unknown
+ resource produces 404 [2]. Our restricted server does not implement full method recognition and 501
+ semantics. HEAD may fall back to GET with response content suppressed by the serializer.
 ```
 
-## Block 2
+## Listing 4.1 Router.java — snapshot for this chapter; the final version is in Appendix G (PDF page 58)
 
 ```text
-import java.util.*;
-final class Router {
-  @FunctionalInterface interface Handler {
-    HttpResponse handle(HttpRequest request);
-  }
-  private final Map<String, Map<String, Handler>> routes;
-  private Router(Map<String, Map<String, Handler>> source) {
-    var copy = new HashMap<String, Map<String, Handler>>();
-    source.forEach((path, methods) -> copy.put(path, Map.copyOf(methods)));
-    routes = Map.copyOf(copy);
-  }
-  static final class Builder {
-    private final Map<String, Map<String, Handler>> routes = new HashMap<>();
-    Builder add(String method, String path, Handler handler) {
-      Objects.requireNonNull(handler);
+ import java.util.*;
+ final class Router {
+   @FunctionalInterface interface Handler {
+     HttpResponse handle(HttpRequest request);
+   }
+   private final Map<String, Map<String, Handler>> routes;
+   private Router(Map<String, Map<String, Handler>> source) {
+     var copy = new HashMap<String, Map<String, Handler>>();
+     source.forEach((path, methods) -> copy.put(path, Map.copyOf(methods)));
+     routes = Map.copyOf(copy);
+   }
+   static final class Builder {
+     private final Map<String, Map<String, Handler>> routes = new HashMap<>();
+     Builder add(String method, String path, Handler handler) {
+       Objects.requireNonNull(handler);
 
 
         if (!HttpParser.token(method) || !path.matches("/[A-Za-z0-9/_-]*"))
@@ -68,7 +68,7 @@ final class Router {
 }
 ```
 
-## Block 3
+## Block 3 (PDF page 59)
 
 ```text
                                                              CLOSING
@@ -82,58 +82,61 @@ final class Router {
                                                                closed
 ```
 
-## Block 4
+## Listing 4.2 ManagedServer.java — compiled on JDK 21; exercised by ServerTest and 1 more (PDF page 60)
 
 ```text
- private final ServerSocket listener;
- private final Router router;
- private final Object guard = new Object();
- private Socket active;
- private boolean started, closed;
- ManagedServer(int port, Router router) throws IOException {
-   this.router = java.util.Objects.requireNonNull(router);
-   listener = new ServerSocket(port,50,InetAddress.getLoopbackAddress());
- }
- int port() { return listener.getLocalPort(); }
- void run() throws IOException {
-   synchronized (guard) {
-     if (started || closed) throw new IllegalStateException();
-     started = true;
-   }
-   try {
-     while (true) {
-       Socket socket;
-       try { socket = listener.accept(); }
-       catch (SocketException e) {
-         synchronized (guard) { if (closed) return; }
-         throw e;
-       }
-       try (socket) {
-         synchronized (guard) {
-           if (closed) return;
-           active = socket;
-         }
-         try { LoomServer.handle(socket, router); }
-         catch (IOException e) { /* isolate connection failure */ }
-         finally { synchronized (guard) { active = null; } }
-       }
-     }
-   } finally { close(); }
- }
- @Override public void close() throws IOException {
-   synchronized (guard) {
-     if (closed) return;
-     closed = true;
-     try { listener.close(); }
-     finally { if (active != null) active.close(); }
-   }
+import java.io.*;
+import java.net.*;
+final class ManagedServer implements AutoCloseable {
+  private final ServerSocket listener;
+  private final Router router;
+  private final Object guard = new Object();
+  private Socket active;
+  private boolean started, closed;
+  ManagedServer(int port, Router router) throws IOException {
+    this.router = java.util.Objects.requireNonNull(router);
+    listener = new ServerSocket(port,50,InetAddress.getLoopbackAddress());
+  }
+  int port() { return listener.getLocalPort(); }
+  void run() throws IOException {
+    synchronized (guard) {
+      if (started || closed) throw new IllegalStateException();
+      started = true;
+    }
+    try {
+      while (true) {
+        Socket socket;
+        try { socket = listener.accept(); }
+        catch (SocketException e) {
+          synchronized (guard) { if (closed) return; }
+          throw e;
+        }
+        try (socket) {
+          synchronized (guard) {
+            if (closed) return;
+            active = socket;
+          }
+          try { LoomServer.handle(socket, router); }
+          catch (IOException e) { /* isolate connection failure */ }
+          finally { synchronized (guard) { active = null; } }
+        }
+      }
+    } finally { close(); }
+  }
+  @Override public void close() throws IOException {
+    synchronized (guard) {
+      if (closed) return;
+      closed = true;
+      try { listener.close(); }
+      finally { if (active != null) active.close(); }
+    }
 
 
     }
 }
 ```
 
-## Block 5
+## Listing 4.3 LoomServer.java — snapshot for this chapter; the final version is in Appendix G (PDF page 61)
 
 ```text
 import java.io.*;
@@ -173,38 +176,43 @@ public final class LoomServer {
        try { response = router.dispatch(request); }
 
 
-       catch (RuntimeException e) {
-         HttpResponse.text(500,"Internal Server Error","")
-             .write(out,false,request.method().equals("HEAD"));
-         return;
-       }
-       response.write(out,keep,request.method().equals("HEAD"));
-       if (!keep) return;
-     }
-   }
-   static void serve(ServerSocket listener) throws IOException {
-     while (!listener.isClosed()) {
-       try (Socket client=listener.accept()) {
-         try { handle(client); } catch (IOException e) { /* isolate client failure */ }
-       } catch (SocketException e) { if (!listener.isClosed()) throw e; }
-     }
-   }
-   public static void main(String[] args) throws IOException {
-     int port=args.length==0?8080:Integer.parseInt(args[0]);
-     try (var server = new ManagedServer(port, ROUTER)) {
-       System.out.println("LoomServer listening on port " + server.port());
-       server.run();
-     }
-   }
+        catch (RuntimeException e) {
+          HttpResponse.text(500,"Internal Server Error","")
+              .write(out,false,request.method().equals("HEAD"));
+          return;
+        }
+        response.write(out,keep,request.method().equals("HEAD"));
+        if (!keep) return;
+      }
+    }
+    static void serve(ServerSocket listener) throws IOException {
+      while (!listener.isClosed()) {
+        try (Socket client=listener.accept()) {
+          try { handle(client); } catch (IOException e) { /* isolate client failure */ }
+        } catch (SocketException e) { if (!listener.isClosed()) throw e; }
+      }
+    }
+    public static void main(String[] args) throws IOException {
+      int port=args.length==0?8080:Integer.parseInt(args[0]);
+      try (var server = new ManagedServer(port, ROUTER)) {
+        System.out.println("LoomServer listening on port " + server.port());
+        server.run();
+      }
+    }
+}
 ```
 
-## Block 6
+## Listing 4.4 LifecycleTest.java — compiled and run on JDK 21: all groups pass (PDF page 62)
 
 ```text
- static void check(boolean b,String m) { if(!b) throw new AssertionError(m); }
- static HttpRequest req(String method,String path) {
-   return new HttpRequest(method,path,Map.of(),new byte[0],false);
- }
+import java.net.*;
+import java.util.Map;
+import java.util.concurrent.*;
+public class LifecycleTest {
+  static void check(boolean b,String m) { if(!b) throw new AssertionError(m); }
+  static HttpRequest req(String method,String path) {
+    return new HttpRequest(method,path,Map.of(),new byte[0],false);
+  }
 
 
 
@@ -233,7 +241,7 @@ public final class LoomServer {
                                                                              6         run loop exits
 ```
 
-## Block 7
+## Block 7 (PDF page 63)
 
 ```text
    static FutureTask<Void> start(ManagedServer s) {
@@ -259,23 +267,32 @@ public final class LoomServer {
        s.close(); s.close(); task.get(5,TimeUnit.SECONDS);
 
 
-       }
-       System.out.println("PASS handler failure isolation and idempotent close");
-       var entered = new CountDownLatch(1); var release = new CountDownLatch(1);
-       var gate = new Router.Builder().add("GET","/gate",r -> {
-          entered.countDown(); try { release.await(); } catch(InterruptedException e)
-          {Thread.currentThread().interrupt();}
-          return HttpResponse.text(200,"OK","gate"); }).build();
-       try(var s=new ManagedServer(0,gate); var client=ServerTest.connect(s.port())) {
-          var task=start(s);
-          try {
-            client.getOutputStream().write("GET /gate HTTP/1.1\r\nHost: x\r\n\r\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII));
-            check(entered.await(5,TimeUnit.SECONDS),"handler entered");
-            s.close(); check(client.getInputStream().read()==-1,"active socket closed");
-            check(!task.isDone(),"close is not handler cancellation");
-          } finally { release.countDown(); }
-          task.get(5,TimeUnit.SECONDS);
-       }
-       System.out.println("PASS active socket closure; running handler requires cooperation");
-   }
+        }
+        System.out.println("PASS handler failure isolation and idempotent close");
+        var entered = new CountDownLatch(1); var release = new CountDownLatch(1);
+        var gate = new Router.Builder().add("GET","/gate",r -> {
+           entered.countDown(); try { release.await(); } catch(InterruptedException e)
+           {Thread.currentThread().interrupt();}
+           return HttpResponse.text(200,"OK","gate"); }).build();
+        try(var s=new ManagedServer(0,gate); var client=ServerTest.connect(s.port())) {
+           var task=start(s);
+           try {
+             client.getOutputStream().write("GET /gate HTTP/1.1\r\nHost: x\r\n\r\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+             check(entered.await(5,TimeUnit.SECONDS),"handler entered");
+             s.close(); check(client.getInputStream().read()==-1,"active socket closed");
+             check(!task.isDone(),"close is not handler cancellation");
+           } finally { release.countDown(); }
+           task.get(5,TimeUnit.SECONDS);
+        }
+        System.out.println("PASS active socket closure; running handler requires cooperation");
+    }
+}
+```
+
+## Block 8 (PDF page 64)
+
+```text
+PASS route snapshot, HEAD fallback, Allow and duplicate registration
+PASS handler failure isolation and idempotent close
+PASS active socket closure; running handler requires cooperation
 ```

@@ -1,0 +1,27 @@
+final class ResourceRoutes {
+  private ResourceRoutes() {}
+  static Router create() {
+    var reports = new Bulkhead(2);
+    var search = new Bulkhead(3);
+    var rate = new TokenBucket(5, 2, System::nanoTime);
+    return new Router.Builder()
+        .add("GET", "/hello", r -> HttpResponse.text(200,"OK","Hello World"))
+        .add("GET", "/health", r -> HttpResponse.text(200,"OK","UP"))
+        .add("POST", "/echo", r -> new HttpResponse(200,"OK",r.body(),
+        "application/octet-stream",""))
+        .add("GET", "/report", reports.protect(r -> demo("Report")))
+        .add("GET", "/search", search.protect(r -> demo("Search")))
+        .add("GET", "/limited", rate.protect(r -> HttpResponse.text(200,"OK","Allowed")))
+
+
+          .build();
+    }
+    private static HttpResponse demo(String name) {
+      try { Thread.sleep(250); }
+      catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return HttpResponse.text(503,"Service Unavailable","Interrupted");
+      }
+      return HttpResponse.text(200,"OK",name);
+    }
+}

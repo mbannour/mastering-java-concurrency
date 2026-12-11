@@ -1,15 +1,15 @@
 import java.util.concurrent.*;
 
- public final class StructuredServer {
-   static Router routes(Callable<String> profile, Callable<String> activity,
-       int capacity, long timeoutMillis) {
-     var slots = new Semaphore(capacity);
-     return new Router.Builder()
-         .add("GET", "/health", r -> HttpResponse.text(200,"OK","UP"))
-         .add("GET", "/overview", r -> {
-       if (!slots.tryAcquire())
-           return HttpResponse.text(503,"Service Unavailable","Busy");
-       try {
+  public final class StructuredServer {
+    static Router routes(Callable<String> profile, Callable<String> activity,
+        int capacity, long timeoutMillis) {
+      var slots = new Semaphore(capacity);
+      return new Router.Builder()
+          .add("GET", "/health", r -> HttpResponse.text(200,"OK","UP"))
+          .add("GET", "/overview", r -> {
+        if (!slots.tryAcquire())
+            return HttpResponse.text(503,"Service Unavailable","Busy");
+        try {
 
 
           var result = RequestScope.fetch(profile, activity,

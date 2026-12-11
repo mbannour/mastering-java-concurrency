@@ -1,11 +1,7 @@
 # Chapter 1 — Building the First Web Server
 
-Listing 1.1, recovered from the manuscript. PDF line wrapping normalized; not yet compiled in this repository.
+See [the recovered manuscript listings](listings.md). The following Java declarations were recovered automatically from the PDF; additional files or earlier chapter dependencies may be needed. They have not been independently compiled or tested.
 
-```sh
-mkdir -p build
-javac --release 21 -d build src/*.java
-java -cp build LoomServer 8080
-```
+- [LoomServer.java](src/LoomServer.java)
 
-In another terminal, run `curl -i http://localhost:8080/hello`. Loopback only.
+Copyright © 2026 Mohamed Ali Bannour. All rights reserved.

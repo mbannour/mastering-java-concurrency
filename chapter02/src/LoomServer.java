@@ -40,47 +40,47 @@ public final class LoomServer {
     if (headers.containsKey("transfer-encoding") ||
 
 
-           !headers.getOrDefault("content-length", "0").equals("0")) return bad();
-      if (!request[0].equals("GET")) return new Reply(405,"Method Not Allowed","GET only");
-      return switch (request[1]) {
-         case "/hello" -> new Reply(200,"OK","Hello World");
-         case "/health" -> new Reply(200,"OK","UP");
-         default -> new Reply(404,"Not Found","Not found");
-      };
-    }
-    static void handle(Socket socket) throws IOException {
-      Reply reply;
-      try { reply = read(socket); }
-      catch (SocketTimeoutException ex) { reply = new Reply(408,"Request Timeout","Request timeout"); }
-      if (reply == null) return;
-      byte[] body = reply.body().getBytes(StandardCharsets.UTF_8);
-      String head = "HTTP/1.1 " + reply.status() + " " + reply.reason() + "\r\n"
-          + "Content-Type: text/plain; charset=utf-8\r\n"
-          + "Content-Length: " + body.length + "\r\n"
-          + (reply.status()==405 ? "Allow: GET\r\n" : "")
-          + "Connection: close\r\n\r\n";
-      var out = socket.getOutputStream();
-      out.write(head.getBytes(StandardCharsets.US_ASCII));
-      out.write(body);
-      out.flush();
-    }
-    // The calling thread owns the entire accept/handle loop.
-    static void serve(ServerSocket listener) throws IOException {
-      while (!listener.isClosed()) {
-        try (Socket client = listener.accept()) {
-          try { handle(client); }
-          catch (IOException ex) { /* isolate a failed client */ }
-        } catch (SocketException ex) {
-          if (!listener.isClosed()) throw ex;
-        }
-      }
-    }
-    public static void main(String[] args) throws IOException {
-      int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
-      try (var listener = new ServerSocket()) {
-        listener.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(),port));
-        System.out.println("LoomServer listening on " + listener.getLocalSocketAddress());
-        serve(listener);
-      }
-    }
-}
+            !headers.getOrDefault("content-length", "0").equals("0")) return bad();
+       if (!request[0].equals("GET")) return new Reply(405,"Method Not Allowed","GET only");
+       return switch (request[1]) {
+          case "/hello" -> new Reply(200,"OK","Hello World");
+          case "/health" -> new Reply(200,"OK","UP");
+          default -> new Reply(404,"Not Found","Not found");
+       };
+     }
+     static void handle(Socket socket) throws IOException {
+       Reply reply;
+       try { reply = read(socket); }
+       catch (SocketTimeoutException ex) { reply = new Reply(408,"Request Timeout","Request timeout"); }
+       if (reply == null) return;
+       byte[] body = reply.body().getBytes(StandardCharsets.UTF_8);
+       String head = "HTTP/1.1 " + reply.status() + " " + reply.reason() + "\r\n"
+           + "Content-Type: text/plain; charset=utf-8\r\n"
+           + "Content-Length: " + body.length + "\r\n"
+           + (reply.status()==405 ? "Allow: GET\r\n" : "")
+           + "Connection: close\r\n\r\n";
+       var out = socket.getOutputStream();
+       out.write(head.getBytes(StandardCharsets.US_ASCII));
+       out.write(body);
+       out.flush();
+     }
+     // The calling thread owns the entire accept/handle loop.
+     static void serve(ServerSocket listener) throws IOException {
+       while (!listener.isClosed()) {
+         try (Socket client = listener.accept()) {
+           try { handle(client); }
+           catch (IOException ex) { /* isolate a failed client */ }
+         } catch (SocketException ex) {
+           if (!listener.isClosed()) throw ex;
+         }
+       }
+     }
+     public static void main(String[] args) throws IOException {
+       int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
+       try (var listener = new ServerSocket()) {
+         listener.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(),port));
+         System.out.println("LoomServer listening on " + listener.getLocalSocketAddress());
+         serve(listener);
+       }
+     }
+ }

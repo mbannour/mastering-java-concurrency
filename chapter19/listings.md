@@ -2,21 +2,21 @@
 
 PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
 
-## Block 1
+## Block 1 (PDF page 230)
 
 ```text
-    ACCEPT                                                                                    CLOSED
-                                    READ                          WRITE
-       new                                         framed                        drained          no
-                                   OP_READ                      OP_WRITE
-   attachment                                                                                attachment
+     ACCEPT                                                                                    CLOSED
+                                     READ                          WRITE
+        new                                         framed                        drained          no
+                                    OP_READ                      OP_WRITE
+    attachment                                                                                attachment
 
 
-                                 EOF, deadline, I/O failure, header too
-                                                  long
+                                  EOF, deadline, I/O failure, header too
+                                                   long
 ```
 
-## Block 2
+## Listing 19.1 NioServer.java — compiled on JDK 21; exercised by NioTest (PDF page 233)
 
 ```text
 import java.io.*;
@@ -45,58 +45,58 @@ public final class NioServer implements AutoCloseable {
     if(capacity<=0 || millis<=0) throw new IllegalArgumentException();
 
 
-    this.capacity=capacity; budget=TimeUnit.MILLISECONDS.toNanos(millis);
-    selector=Selector.open();
-    try {
-      listener=ServerSocketChannel.open();
-      try {
-        listener.configureBlocking(false);
-        listener.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(),port),50);
-        listener.register(selector,SelectionKey.OP_ACCEPT);
-      } catch(IOException | RuntimeException e) { listener.close(); throw e; }
-    } catch(IOException | RuntimeException e) { selector.close(); throw e; }
-  }
-  int port() throws IOException { return ((InetSocketAddress)listener.getLocalAddress()).getPort(
-         ); }
-  private void accept() throws IOException {
-    // Bound each accept batch so new connections cannot monopolize the loop.
-    for(int i=0;i<16;i++) {
-      SocketChannel channel=listener.accept();
-      if(channel==null) return;
-      boolean registered=false;
-      try {
-         if(active<capacity) {
-           channel.configureBlocking(false);
-           channel.register(selector,SelectionKey.OP_READ,new Connection());
-           active++; registered=true;
-         }
-      } finally { if(!registered) channel.close(); }
-    }
-  }
-  private void discard(SelectionKey key) {
-    if(key.attachment() instanceof Connection) { active--; key.attach(null); }
-    key.cancel();
-    try { key.channel().close(); } catch(IOException ignored) { }
-  }
-  private void read(SelectionKey key,Connection c) throws IOException {
-    int n=((SocketChannel)key.channel()).read(c.input);
-    if(n<0) { discard(key); return; }
-    if(n==0) return;
-    while(c.scanned<c.input.position()) {
-      c.tail=(c.tail<<8)|(c.input.get(c.scanned++)&255);
-      if(c.tail==0x0d0a0d0a) {
-         byte[] header=Arrays.copyOf(c.input.array(),c.scanned);
-         prepare(key,c,header); return;
-      }
-    }
-    if(!c.input.hasRemaining()) discard(key);
-  }
-  private void prepare(SelectionKey key,Connection c,byte[] header) throws IOException {
-    var stream=new ByteArrayInputStream(header);
-    HttpResponse response; boolean head=false;
+     this.capacity=capacity; budget=TimeUnit.MILLISECONDS.toNanos(millis);
+     selector=Selector.open();
+     try {
+       listener=ServerSocketChannel.open();
+       try {
+         listener.configureBlocking(false);
+         listener.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(),port),50);
+         listener.register(selector,SelectionKey.OP_ACCEPT);
+       } catch(IOException | RuntimeException e) { listener.close(); throw e; }
+     } catch(IOException | RuntimeException e) { selector.close(); throw e; }
+   }
+   int port() throws IOException { return ((InetSocketAddress)listener.getLocalAddress()).getPort(
+          ); }
+   private void accept() throws IOException {
+     // Bound each accept batch so new connections cannot monopolize the loop.
+     for(int i=0;i<16;i++) {
+       SocketChannel channel=listener.accept();
+       if(channel==null) return;
+       boolean registered=false;
+       try {
+          if(active<capacity) {
+            channel.configureBlocking(false);
+            channel.register(selector,SelectionKey.OP_READ,new Connection());
+            active++; registered=true;
+          }
+       } finally { if(!registered) channel.close(); }
+     }
+   }
+   private void discard(SelectionKey key) {
+     if(key.attachment() instanceof Connection) { active--; key.attach(null); }
+     key.cancel();
+     try { key.channel().close(); } catch(IOException ignored) { }
+   }
+   private void read(SelectionKey key,Connection c) throws IOException {
+     int n=((SocketChannel)key.channel()).read(c.input);
+     if(n<0) { discard(key); return; }
+     if(n==0) return;
+     while(c.scanned<c.input.position()) {
+       c.tail=(c.tail<<8)|(c.input.get(c.scanned++)&255);
+       if(c.tail==0x0d0a0d0a) {
+          byte[] header=Arrays.copyOf(c.input.array(),c.scanned);
+          prepare(key,c,header); return;
+       }
+     }
+     if(!c.input.hasRemaining()) discard(key);
+   }
+   private void prepare(SelectionKey key,Connection c,byte[] header) throws IOException {
+     var stream=new ByteArrayInputStream(header);
+     HttpResponse response; boolean head=false;
 ```
 
-## Block 3
+## Block 3 (PDF page 235)
 
 ```text
 // Parser reads memory only, never the nonblocking socket.
@@ -106,7 +106,7 @@ if(!(head||request.method().equals("GET")))
      response=new HttpResponse(405,"Method Not Allowed",new byte[0],"text/plain","GET,
 ```
 
-## Block 4
+## Block 4 (PDF page 235)
 
 ```text
 else response=switch(request.target()) {
@@ -116,19 +116,19 @@ else response=switch(request.target()) {
 };
 ```
 
-## Block 5
+## Block 5 (PDF page 235)
 
 ```text
   ↪   IOException {
 ```
 
-## Block 6
+## Block 6 (PDF page 235)
 
 ```text
      ↪   started/closed");
 ```
 
-## Block 7
+## Block 7 (PDF page 235)
 
 ```text
 while(!stopping) {
@@ -150,72 +150,72 @@ while(!stopping) {
 }
 ```
 
-## Block 8
+## Block 8 (PDF page 236)
 
 ```text
-         for(var key:selector.keys()) discard(key);
-       } finally {
-         try { selector.close(); } finally { terminated.countDown(); }
-       }
-     }
-     @Override public void close() throws IOException {
-       stopping=true;
-       selector.wakeup();
-       if(started.compareAndSet(false,true)) cleanup();
-     }
-     boolean awaitTermination(long time,TimeUnit unit) throws InterruptedException { return
-           terminated.await(time,unit); }
-     public static void main(String[] args) throws Exception {
-       try(var server=new NioServer(args.length==0?8080:Integer.parseInt(args[0]),128,5000)) {
-         System.out.println("NIO loopback port "+server.port());
-         server.run();
-       }
-     }
- }
+          for(var key:selector.keys()) discard(key);
+        } finally {
+          try { selector.close(); } finally { terminated.countDown(); }
+        }
+      }
+      @Override public void close() throws IOException {
+        stopping=true;
+        selector.wakeup();
+        if(started.compareAndSet(false,true)) cleanup();
+      }
+      boolean awaitTermination(long time,TimeUnit unit) throws InterruptedException { return
+            terminated.await(time,unit); }
+      public static void main(String[] args) throws Exception {
+        try(var server=new NioServer(args.length==0?8080:Integer.parseInt(args[0]),128,5000)) {
+          System.out.println("NIO loopback port "+server.port());
+          server.run();
+        }
+      }
+  }
 ```
 
-## Block 9
+## Block 9 (PDF page 236)
 
 ```text
- PASS partial and zero writes preserve output cursor
- PASS real TCP fragmented request, independent progress, HEAD and invalid header
- PASS idle connection deadline and subsequent recovery
- PASS reactor shutdown and termination
+  PASS partial and zero writes preserve output cursor
+  PASS real TCP fragmented request, independent progress, HEAD and invalid header
+  PASS idle connection deadline and subsequent recovery
+  PASS reactor shutdown and termination
 ```
 
-## Block 10
+## Listing 19.2 NioTest.java — compiled and run on JDK 21: all groups pass (PDF page 236)
 
 ```text
- import java.io.*;
- import java.net.*;
- import java.nio.*;
+  import java.io.*;
+  import java.net.*;
+  import java.nio.*;
 ```
 
-## Block 11
+## Block 11 (PDF page 237)
 
 ```text
 var s=new Socket(InetAddress.getLoopbackAddress(),port); s.setSoTimeout(3000); return s;
 ```
 
-## Block 12
+## Block 12 (PDF page 237)
 
 ```text
     ↪   s.getOutputStream().write(text.getBytes(StandardCharsets.US_ASCII)); }
 ```
 
-## Block 13
+## Block 13 (PDF page 237)
 
 ```text
     ↪   String(s.getInputStream().readAllBytes(),StandardCharsets.US_ASCII); }
 ```
 
-## Block 14
+## Block 14 (PDF page 237)
 
 ```text
    send(s,text); return response(s); } }
 ```
 
-## Block 15
+## Block 15 (PDF page 237)
 
 ```text
 var out=new ByteArrayOutputStream();
@@ -234,7 +234,7 @@ check(NioServer.writePending(channel,b)&&out.toString(StandardCharsets.US_ASCII)
 System.out.println("PASS partial and zero writes preserve output cursor");
 ```
 
-## Block 16
+## Block 16 (PDF page 237)
 
 ```text
 try(var server=new NioServer(0,8,1500);var executor=Executors.newSingleThreadExecutor()) {
@@ -255,9 +255,23 @@ try(var server=new NioServer(0,8,1500);var executor=Executors.newSingleThreadExe
    } finally { server.close(); }
 
 
-       loop.get(5,TimeUnit.SECONDS); check(server.awaitTermination(2,TimeUnit.SECONDS));
-     }
-     System.out.println("PASS reactor shutdown and termination");
-   }
-   public static void main(String[] args) throws Exception { partialWrite(); tcp(); }
+        loop.get(5,TimeUnit.SECONDS); check(server.awaitTermination(2,TimeUnit.SECONDS));
+      }
+      System.out.println("PASS reactor shutdown and termination");
+    }
+    public static void main(String[] args) throws Exception { partialWrite(); tcp(); }
+}
+```
+
+## Block 17 (PDF page 238)
+
+```text
+javac --release 21 -Xlint:all -d build src/*.java
+java -cp build NioTest
+java -cp build NioServer 8080
+# In another terminal:
+curl -i http://localhost:8080/hello
+curl -I http://localhost:8080/hello
+curl -i http://localhost:8080/health
+bash run-tests.sh
 ```

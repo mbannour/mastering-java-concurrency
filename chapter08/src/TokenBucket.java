@@ -1,13 +1,13 @@
 import java.util.function.LongSupplier;
 
-final class TokenBucket {
-  private final int capacity;
-  private final double perNano;
-  private final LongSupplier clock;
-  private double tokens;
-  private long last;
-  TokenBucket(int capacity, double perSecond, LongSupplier clock) {
-    if (capacity <= 0 || !Double.isFinite(perSecond) || perSecond <= 0)
+ final class TokenBucket {
+   private final int capacity;
+   private final double perNano;
+   private final LongSupplier clock;
+   private double tokens;
+   private long last;
+   TokenBucket(int capacity, double perSecond, LongSupplier clock) {
+     if (capacity <= 0 || !Double.isFinite(perSecond) || perSecond <= 0)
 
 
           throw new IllegalArgumentException();

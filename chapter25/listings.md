@@ -1,8 +1,8 @@
-# Chapter 25 — Building a Production-Oriented Virtual-Thread Web
+# Chapter 25 — Building a Production-Oriented Virtual-Thread Web Container
 
 PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
 
-## Block 1
+## Block 1 (PDF page 305)
 
 ```text
 PREDICT
@@ -28,38 +28,38 @@ static Endpoint pipeline(Endpoint terminal, List<Filter> filters) {
 }
 ```
 
-## Block 2
+## Block 2 (PDF page 306)
 
 ```text
-   Deadline deadline) {}
+record Context(String id, LiveConfig.Snapshot config,
+    Deadline deadline) {}
 ```
 
-## Block 3
+## Block 3 (PDF page 306)
 
 ```text
-   return HttpResponse.text(503,"Service Unavailable","Busy");
+if (!scopes.tryAcquire())
+    return HttpResponse.text(503,"Service Unavailable","Busy");
+try {
+  var pair = RequestScope.fetch(
+      () -> "profile:" + c.id(),
+      () -> "activity:" + c.id(), c.deadline());
+  return HttpResponse.text(200,"OK",c.id()+" | "
+      +pair.profile()+" | "+pair.activity());
+} finally { scopes.release(); }
 ```
 
-## Block 4
+## Block 4 (PDF page 306)
 
 ```text
- var pair = RequestScope.fetch(
-     () -> "profile:" + c.id(),
-     () -> "activity:" + c.id(), c.deadline());
- return HttpResponse.text(200,"OK",c.id()+" | "
-     +pair.profile()+" | "+pair.activity());
-```
-
-## Block 5
-
-```text
- synchronized (guard) {
-   if (stopping) return;
-   stopping = true;
-   telemetry.ready(false);
-   try { listener.close(); }
-   finally { tasks.shutdown(); }
- }
+void beginDrain() throws IOException {
+  synchronized (guard) {
+    if (stopping) return;
+    stopping = true;
+    telemetry.ready(false);
+    try { listener.close(); }
+    finally { tasks.shutdown(); }
+  }
 
 
 
@@ -79,7 +79,7 @@ Stuck connection                                      still running             
                                                                                                           time →
 ```
 
-## Block 6
+## Block 5 (PDF page 307)
 
 ```text
 }
@@ -93,28 +93,28 @@ boolean shutdownGracefully(long graceMs, long forceMs)
 }
 ```
 
-## Block 7
+## Block 6 (PDF page 308)
 
 ```text
- PASS container middleware nesting
- PASS container TCP context, maintenance, readiness and telemetry
- PASS container graceful drain preserves admitted response
+  PASS container middleware nesting
+  PASS container TCP context, maintenance, readiness and telemetry
+  PASS container graceful drain preserves admitted response
 ```
 
-## Block 8
+## Block 7 (PDF page 308)
 
 ```text
- bash run-tests.sh
- mkdir -p build
- javac --release 21 -Xlint:all -d build src/*.java
- java -cp build WebContainer 8080 128
+  bash run-tests.sh
+  mkdir -p build
+  javac --release 21 -Xlint:all -d build src/*.java
+  java -cp build WebContainer 8080 128
 ```
 
-## Block 9
+## Block 8 (PDF page 308)
 
 ```text
- curl -i http://localhost:8080/health
- curl -i http://localhost:8080/ready
- curl -i http://localhost:8080/overview
- curl -i http://localhost:8080/metrics
+  curl -i http://localhost:8080/health
+  curl -i http://localhost:8080/ready
+  curl -i http://localhost:8080/overview
+  curl -i http://localhost:8080/metrics
 ```
