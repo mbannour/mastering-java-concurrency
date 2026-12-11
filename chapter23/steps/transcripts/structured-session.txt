@@ -1,0 +1,2 @@
+$ curl -s -w '   (after %{time_total} s)\n' http://127.0.0.1:41670/overview
+Profile | Activity   (after 0.186433 s)

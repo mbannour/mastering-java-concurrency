@@ -1,0 +1,5 @@
+$ java -cp out OrphanLab
+get() in submission order: the failure at 0.04 s reached the parent after 2.0 s
+get() on the failing task first: the parent gives up after 0.0 s
+  the request is over; its other task is still running: true
+  it ran to its end, 2.0 s after the request began, and its result was thrown away

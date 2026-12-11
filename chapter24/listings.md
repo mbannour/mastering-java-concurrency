@@ -1,43 +1,90 @@
 # Chapter 24 — Scoped Values and Context Propagation
 
-PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
+Every listing, command and transcript of this edition's chapter, in book order, cleaned of PDF artifacts. The book prints excerpts of ContextServer; the excerpts below are cut from `source/ContextServer.java` by the line numbers the captions give, and that file was reconstructed around them for this edition (author review required). Context21 and ScopedStable25 are printed in full and live in `source/preview/` (they need their own JDK, Context21 also preview flags, so they are not in `src/`). The scoped-value fragment of section 24.2 is not a complete program. Callout notes are the book's. Transcripts are the book's recordings; `scripts/record-chapter24.sh` produces this machine's in `steps/transcripts/`.
 
-## Block 1
+## Compiling and running LostContextLab (book page 332)
 
 ```text
-   static final ThreadLocal<String> USER = new ThreadLocal<>();
-
-   void handle(Request r) {
-       USER.set(r.user());
-       process();                      // logs, downstream calls, all read USER.get()
-   }
+javac -d out source/*.java
+javac -cp out -d out chapter24/steps/*.java
+java -cp out LostContextLab
 ```
 
-## Block 2 (PDF page 294)
+## LostContextLab (book page 332)
 
 ```text
-  var local = new ThreadLocal<String>();
-  local.set("request-A");
-  try {
-    handle();
-  } finally {
-    local.remove();
-  }
+$ java -cp out LostContextLab
+ThreadLocal, child on its own thread:                    request B's child sees null
+InheritableThreadLocal, a new thread per task:           request B's child sees B
+InheritableThreadLocal, a pooled worker from request A:  request B's child sees A
+passed as an argument, same pooled worker:               request B's child sees B
 ```
 
-## Block 3 (PDF page 295)
+## Listing 24.1 ContextServer.java (lines 6–13 of 47) — excerpt; complete reconstructed file: `source/ContextServer.java` (book page 333)
+
+*context as a value, passed on purpose*
+
+```java
+record Context(String requestId) {
+  Context { Objects.requireNonNull(requestId); }
+  static Context create() { return new Context(UUID.randomUUID().toString()); }
+}
+@FunctionalInterface interface Child {
+  String call(Context context) throws Exception;
+}
+static Router routes(Child profile, Child activity) {
+```
+
+1. Chapter 11: safe to share with any number of children.
+2. A child cannot be written without saying that it needs the context.
+
+## Listing 24.2 ContextServer.java (lines 20–28 of 47) — excerpt; complete reconstructed file: `source/ContextServer.java` (book page 334)
+
+*one context per request, given to both children*
+
+```java
+var context = Context.create();
+try {
+  var pair = RequestScope.fetch(
+       () -> profile.call(context),
+       () -> activity.call(context),
+       Deadline.after(750, TimeUnit.MILLISECONDS));
+  return HttpResponse.text(200,"OK",context.requestId()
+       + " | " + pair.profile() + " | " + pair.activity());
+} catch (ExecutionException e) {
+```
+
+1. The lambda carries the value across the thread boundary. No thread, pool or scheduler is involved in getting it there.
+2. The same object. Chapter 23's scope guarantees both are finished before the handler returns.
+
+## ContextServer (book page 334)
 
 ```text
+java -cp out ContextServer
+```
+
+```text
+$ curl -s http://127.0.0.1:8080/context
+2f36a89a-faf8-4486-92bb-b3b242d716f2 | profile:2f36a89a-faf8-4486-92bb-b3b242d716f2 | activity:2f36a89a-faf8-4486-92bb-b3b242d716f2
+$ curl -s http://127.0.0.1:8080/context
+8fa5769a-c7d9-4f60-ab19-08c658dfb195 | profile:8fa5769a-c7d9-4f60-ab19-08c658dfb195 | activity:8fa5769a-c7d9-4f60-ab19-08c658dfb195
+(requests: 2, distinct ids: 2)
+```
+
+## A scoped-value binding — fragment (book page 335)
+
+```java
 private static final ScopedValue<String> ID = ScopedValue.newInstance();
-// Inside a method:
+
 ScopedValue.where(ID, "request-A").run(() -> {
-  System.out.println(ID.get());
+  // ID.get() is "request-A" here, and in every method called from here
 });
+// here ID is not bound
 ```
 
-## Listing 24.1 Context21.java — Java 21 preview API; compiled and run on JDK 21 with --enable-preview (PDF page 297)
+## Context21.java — requires JDK 21 with --enable-preview; file: `source/preview/java21/Context21.java` (book page 337)
 
-```text
+```java
 import java.util.concurrent.StructuredTaskScope;
 import java.util.concurrent.FutureTask;
 public class Context21 {
@@ -64,24 +111,20 @@ public class Context21 {
       return null;
     });
     check(!ID.isBound());
-
-
-        System.out.println("PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation");
-    }
+    System.out.println("PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation");
+  }
 }
 ```
 
-## Block 5 (PDF page 298)
-
 ```text
-mkdir -p out21
-javac --enable-preview --release 21 -d out21 preview/java21/Context21.java
-java --enable-preview -cp out21 Context21
+$ javac --enable-preview --release 21 -d out21 preview/java21/Context21.java
+$ java --enable-preview -cp out21 Context21
+PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation
 ```
 
-## Listing 24.2 ScopedStable25.java — requires JDK 25; not executed for this edition (PDF page 298)
+## ScopedStable25.java — requires JDK 25; file: `source/preview/java25/ScopedStable25.java` (book page 338)
 
-```text
+```java
 public class ScopedStable25 {
   private static final ScopedValue<String> ID = ScopedValue.newInstance();
   public static void main(String[] args) {
@@ -89,90 +132,10 @@ public class ScopedStable25 {
     if (ID.isBound()) throw new AssertionError();
   }
 }
-javac --release 25 -d out25 preview/java25/ScopedStable25.java
-    java -cp out25 ScopedStable25
 ```
 
-## Block 7 (PDF page 298)
-
 ```text
-try (var scope = StructuredTaskScope.open()) {
-  var a = scope.fork(ID::get);
-  var b = scope.fork(ID::get);
-  scope.join();
-  // Both results share the captured binding.
-}
-```
-
-## Listing 24.3 ContextServer.java — compiled on JDK 21; no test class in the manuscript exercises it directly (PDF page 299)
-
-```text
-import java.util.UUID;
-import java.util.Objects;
-import java.util.concurrent.*;
-/** Stable Java 21: explicit immutable context across task boundaries. */
-public final class ContextServer {
-  record Context(String requestId) {
-    Context { Objects.requireNonNull(requestId); }
-    static Context create() { return new Context(UUID.randomUUID().toString()); }
-  }
-  @FunctionalInterface interface Child {
-    String call(Context context) throws Exception;
-  }
-  static Router routes(Child profile, Child activity) {
-    var slots = new Semaphore(8);
-    return new Router.Builder()
-        .add("GET", "/health", r -> HttpResponse.text(200,"OK","UP"))
-        .add("GET", "/context", r -> {
-      if (!slots.tryAcquire())
-          return HttpResponse.text(503,"Service Unavailable","Busy");
-      var context = Context.create();
-      try {
-        var pair = RequestScope.fetch(
-            () -> profile.call(context),
-            () -> activity.call(context),
-            Deadline.after(750, TimeUnit.MILLISECONDS));
-        return HttpResponse.text(200,"OK",context.requestId()
-            + " | " + pair.profile() + " | " + pair.activity());
-      } catch (ExecutionException e) {
-        return HttpResponse.text(502,"Bad Gateway","Dependency failed");
-      } catch (TimeoutException e) {
-        return HttpResponse.text(504,"Gateway Timeout","Timed out");
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        return HttpResponse.text(503,"Service Unavailable","Interrupted");
-      } finally { slots.release(); }
-    }).build();
-  }
-  public static void main(String[] args) throws Exception {
-    int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
-    try (var server = new VirtualServer(port,
-        routes(c -> "profile:" + c.requestId(),
-        c -> "activity:" + c.requestId()), 128)) {
-      System.out.println("ContextServer listening on " + server.port());
-      server.run();
-
-
-        }
-    }
-}
-```
-
-## Block 9 (PDF page 300)
-
-```text
-PASS pooled ThreadLocal leak reproduced and removed
-PASS inheritable context creation snapshot and opt-out
-PASS TCP concurrent request correlation and isolation
-PASS TCP context failure and subsequent recovery
-PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation
-```
-
-## Block 10 (PDF page 300)
-
-```text
-bash run-tests.sh
-mkdir -p build
-javac --release 21 -Xlint:all -d build src/*.java
-java -cp build ContextServer 8080
+$ $JAVA25_HOME/bin/javac --release 25 -d out25 preview/java25/ScopedStable25.java
+$ $JAVA25_HOME/bin/java -cp out25 ScopedStable25
+request-A
 ```

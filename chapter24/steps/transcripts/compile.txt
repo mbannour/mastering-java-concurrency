@@ -1,0 +1,1 @@
+$ javac --release 21 -Xlint:all -cp out -d out chapter24/steps/*.java

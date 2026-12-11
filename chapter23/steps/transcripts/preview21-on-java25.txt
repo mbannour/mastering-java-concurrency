@@ -1,0 +1,10 @@
+$ $JAVA25_HOME/bin/javac --enable-preview --release 25 -d out25 preview/java21/Preview21.java
+source/preview/java21/Preview21.java:5: error: cannot find symbol
+    try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
+                                            ^
+  symbol:   class ShutdownOnFailure
+  location: interface StructuredTaskScope
+Note: source/preview/java21/Preview21.java uses preview features of Java SE 25.
+Note: Recompile with -Xlint:preview for details.
+1 error
+(exit status 1)

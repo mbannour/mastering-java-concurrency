@@ -1,0 +1,6 @@
+$ curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:38636/health
+UP   (after 0.038358 s)
+$ jcmd <pid> Thread.print | grep -c '^"'
+53
+$ jcmd <pid> Thread.dump_to_file -format=json threads.json; grep -c '"loom-vt-' threads.json
+1000

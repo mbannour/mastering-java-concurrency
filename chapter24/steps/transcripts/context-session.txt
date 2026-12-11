@@ -1,0 +1,5 @@
+$ curl -s http://127.0.0.1:40702/context; echo
+f7796b23-4b1f-4895-b77e-ec40070c64f9 | profile:f7796b23-4b1f-4895-b77e-ec40070c64f9 | activity:f7796b23-4b1f-4895-b77e-ec40070c64f9
+$ curl -s http://127.0.0.1:40702/context; echo
+af89a08f-9231-4cbb-ab56-b4d7475e4228 | profile:af89a08f-9231-4cbb-ab56-b4d7475e4228 | activity:af89a08f-9231-4cbb-ab56-b4d7475e4228
+(requests: 2, distinct ids: 2)

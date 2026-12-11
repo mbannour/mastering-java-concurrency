@@ -1,6 +1,5 @@
 import java.util.concurrent.StructuredTaskScope;
 import java.util.concurrent.FutureTask;
-
 public class Context21 {
   private static final ScopedValue<String> ID = ScopedValue.newInstance();
   static void check(boolean b) { if (!b) throw new AssertionError(); }
@@ -25,8 +24,6 @@ public class Context21 {
       return null;
     });
     check(!ID.isBound());
-
-
-        System.out.println("PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation");
-    }
+    System.out.println("PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation");
+  }
 }

@@ -1,0 +1,8 @@
+$ java -cp out VirtualThreadLab
+model,trial,tasks,delay_ms,elapsed_ms,peak_active
+platform_pool_8,1,128,40,645.679,8
+virtual,1,128,40,44.717,128
+platform_pool_8,2,128,40,644.884,8
+virtual,2,128,40,42.503,128
+platform_pool_8,3,128,40,645.150,8
+virtual,3,128,40,42.222,128

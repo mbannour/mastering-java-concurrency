@@ -1,0 +1,3 @@
+$ java -cp out FunnelLab
+1000 virtual threads, no limit:     most callers inside the dependency at once: 1000
+1000 virtual threads, Semaphore(8): most callers inside the dependency at once: 8

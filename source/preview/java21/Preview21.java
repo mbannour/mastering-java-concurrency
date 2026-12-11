@@ -1,6 +1,5 @@
 import java.time.Instant;
 import java.util.concurrent.StructuredTaskScope;
-
 public class Preview21 {
   public static void main(String[] args) throws Exception {
     try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {

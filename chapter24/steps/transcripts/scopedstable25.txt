@@ -1,0 +1,3 @@
+$ $JAVA25_HOME/bin/javac --release 25 -d out25 preview/java25/ScopedStable25.java
+$ $JAVA25_HOME/bin/java -cp out25 ScopedStable25
+request-A
