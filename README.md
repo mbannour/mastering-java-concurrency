@@ -2,9 +2,15 @@
 
 Companion repository for Mohamed Ali Bannour's book, covering LoomServer v1.0, Java 21 and Java 25.
 
-## Status: manuscript recovery
+## Status: 446-page revised manuscript — synchronization pending
 
-The PDF-derived material for all 26 chapters is committed. Java files in the chapter directories are automatically recovered source candidates, not the original standalone source distribution. Some listings are intentionally broken examples or partial modifications; the manuscript references additional source files and test suites. No successful Java compilation or tests are asserted for this repository. Do not mix preview examples with the Java 21 baseline.
+[![Java 21 and 25 CI](https://github.com/mbannour/mastering-java-concurrency/actions/workflows/java-ci.yml/badge.svg)](https://github.com/mbannour/mastering-java-concurrency/actions/workflows/java-ci.yml)
+
+The current repository contains historical PDF-derived source candidates, not the complete verified companion for the revised 446-page manuscript. The authoritative source archive has not yet been imported. Do not treat these historical listings as the final runnable examples.
+
+The revised manuscript's Appendix D reports 115 intermediate programs, 162 transcripts, 86 regression PASS groups on each of Java 21 and 25, and 337 (Java 21) / 333 (Java 25) checked observations. These are manuscript-reported results, not results from this GitHub checkout.
+
+The new CI matrix checks both JDK versions and fails explicitly when the expected source tree, chapter steps or recording scripts are absent. See [synchronization checklist](BOOK-SYNC.md).
 
 ## Chapter index
 
