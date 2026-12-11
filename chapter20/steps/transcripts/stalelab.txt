@@ -1,0 +1,4 @@
+$ java -cp /tmp/chapter20-build.FIAi5Z/steps:/tmp/chapter20-build.FIAi5Z/source StaleLab
+client: connection closed with no reply after 0.5 s
+at that moment:  stale completions 0, reservations available 5 of 6
+one second on:   stale completions 1, reservations available 6 of 6

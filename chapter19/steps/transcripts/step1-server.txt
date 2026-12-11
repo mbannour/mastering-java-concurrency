@@ -1,0 +1,4 @@
+holding 250 open connections, live threads: 6
+holding 500 open connections, live threads: 6
+holding 750 open connections, live threads: 6
+holding 1000 open connections, live threads: 6
