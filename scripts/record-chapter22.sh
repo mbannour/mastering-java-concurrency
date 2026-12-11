@@ -54,14 +54,7 @@ observe "$TRANSCRIPTS/funnel.txt" '^1000 virtual threads, Semaphore\(8\): most c
 
 echo "-- Step 4: VirtualServer with a thousand silent connections"
 P=$(free_port)
-if [[ -f "$BUILD/source/ResourceRoutes.class" ]]; then
-  start_bg vserver java -cp "$CP" VirtualServer "$P" 2000
-else
-  mkdir -p "$BUILD/harness"
-  javac --release 21 -Xlint:all -Werror -cp "$BUILD/source" -d "$BUILD/harness" scripts/harness/Part6VirtualServer.java
-  start_bg vserver java -cp "$CP:$BUILD/harness" Part6VirtualServer "$P" 2000
-fi
-SERVER=$LAST_PID
+start_bg vserver java -cp "$CP" VirtualServer "$P" 2000; SERVER=$LAST_PID
 wait_log "$TRANSCRIPTS/vserver.txt" '^VirtualServer listening on'
 start_bg vclients java -cp "$CP" IdleClients 1000 "$P"; CLIENTS=$LAST_PID
 wait_log "$TRANSCRIPTS/vclients.txt" '^opened 1000 silent connections'

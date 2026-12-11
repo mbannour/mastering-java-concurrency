@@ -1,0 +1,7 @@
+$ java -cp out ContainerLab
+VirtualServer.close() with a request in progress:   the client got no reply
+container draining, a new connection:               no reply
+shutdownGracefully(2 s) with a request in progress: returned true after 0.7 s; the client got 200 OK
+configuration version 1:  /overview 200 OK, /health 200 OK "UP"
+version 2 (maintenance):  /overview 503 Service Unavailable "Maintenance", /health 200 OK "UP"
+application dispatches recorded: 4, failed: 1

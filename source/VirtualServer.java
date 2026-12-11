@@ -81,8 +81,8 @@ public final class VirtualServer implements AutoCloseable {
   public static void main(String[] args) throws Exception {
     int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
     int cap = args.length < 2 ? 128 : Integer.parseInt(args[1]);
-    // INTEGRATION: becomes `try (var dashboard = new Dashboard();` once ResourceRoutes (Part IV) exists
-    try (var server = new VirtualServer(port, Router.defaults(), cap)) { // INTEGRATION: ResourceRoutes.create(dashboard)
+    try (var dashboard = new Dashboard();
+         var server = new VirtualServer(port, ResourceRoutes.create(dashboard), cap)) {
       System.out.println("VirtualServer listening on " + server.port());
       server.run();
     }

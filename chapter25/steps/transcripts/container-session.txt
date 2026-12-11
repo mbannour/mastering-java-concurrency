@@ -1,0 +1,14 @@
+$ curl -s http://127.0.0.1:38792/health; echo
+UP
+$ curl -s http://127.0.0.1:38792/overview; echo
+fc8364a9-20ea-4977-a9a3-0b54940fd15d | profile:fc8364a9-20ea-4977-a9a3-0b54940fd15d | activity:fc8364a9-20ea-4977-a9a3-0b54940fd15d
+$ curl -s http://127.0.0.1:38792/ready; echo
+READY
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:38792/nothing
+404
+$ curl -s http://127.0.0.1:38792/metrics
+started=5
+active=1
+completed=4
+failed=0
+observations=5

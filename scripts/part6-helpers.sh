@@ -7,6 +7,7 @@
 #   run_display NAME 'SHOWN' CMD.. appends "$ SHOWN" and the output of CMD to NAME.txt (the command is shown
 #                                  as the book prints it, without this machine's paths)
 #   compile_part6_steps            compiles source/ and the chapter's steps against it (see below)
+#   start_quiet NAME CMD...        starts a background program whose output stays out of the transcripts (see below)
 #   pinning_expectation FILE       prints the synchronized time the chapter predicts for the release that FILE's
 #                                  PinningLab ran on: 2.0 before Java 24, 0.5 from Java 24 on (JEP 491)
 
@@ -41,4 +42,13 @@ compile_part6_steps() {
     javac "${JAVAC_FLAGS[@]}" -cp "$BUILD/source" -d "$BUILD/steps" "$CHAPTER"/steps/*.java
   [[ $(wc -l <"$TRANSCRIPTS/compile.txt") -eq 1 ]] || { echo "javac printed warnings or errors" >&2; exit 1; }
   CP="$BUILD/steps:$BUILD/source"
+}
+
+# start_quiet NAME CMD...   like start_bg, but the program's output goes to $BUILD/NAME.log, not to a transcript
+#                           (for servers whose output the chapter does not print). Sets LAST_PID; stopped on exit.
+start_quiet() {
+  local name="$1"; shift
+  "$@" >"$BUILD/$name.log" 2>&1 &
+  _bg_pids+=("$!")
+  LAST_PID=$!
 }

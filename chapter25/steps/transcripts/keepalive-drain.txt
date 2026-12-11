@@ -1,0 +1,3 @@
+$ java -cp out KeepAliveDrainLab
+a connection closed after its response:       shutdownGracefully(0.5 s, 1 s) returned true after 0.0 s
+an idle keep-alive connection, still open:    shutdownGracefully(0.5 s, 1 s) returned true after 0.5 s

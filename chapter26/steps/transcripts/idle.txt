@@ -1,0 +1,8 @@
+$ # for each server:  java -cp out IdleClients 100 <port> &  then  curl http://127.0.0.1:<port>/health  and  jcmd <pid> Thread.print | grep -c '^"'
+100 silent connections held open for 1.0 s, then released; one health check meanwhile
+server            health check answered   platform threads in the JVM
+platform pool     200 after 1.3 s         43
+selector          200 after 0.0 s         33
+reactor           200 after 0.0 s         32
+completion        200 after 0.0 s         35
+virtual threads   200 after 0.0 s         56

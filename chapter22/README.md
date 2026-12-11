@@ -31,7 +31,7 @@ socket and calls `shutdownNow()`.
 API: `VirtualServer(int port, Router router, int capacity)`, `int port()`, `void run()`, `void close()`,
 `boolean awaitTermination(long, TimeUnit)` (the virtual-thread executor), `boolean stopping()`,
 `int rejected()`, `int activeConnections()`, and `main`: `java -cp out VirtualServer [port] [capacity]`
-(defaults 8080 and 128).
+(defaults 8080 and 128), serving Appendix G's `ResourceRoutes` with a `Dashboard`.
 
 `VirtualThreadLab` (`source/VirtualThreadLab.java`) is the author's small task experiment of Step 1:
 `trial(virtual, count, workers, millis)` returns elapsed time, completed tasks and peak concurrency; its
@@ -80,20 +80,18 @@ JAVA25_HOME=/path/to/jdk-25 bash scripts/record-chapter22.sh   # also records Pi
 Times are rounded to a tenth of a second and asserted as ranges; thread counts include the JVM's own
 threads and are asserted only as "a few tens". PinningLab's `synchronized` line is checked against the
 release it ran on: about 2.0 s before Java 24, about 0.5 s from Java 24 on (JEP 491). When `java` is
-JDK 25 the script records that half only; with JDK 21 and `JAVA25_HOME` it records both. Until
-`ResourceRoutes` (Part IV) is in `source/`, `VirtualServer.main` serves Chapter 4's routes only, and the
-script runs the same `VirtualServer` through `scripts/harness/Part6VirtualServer.java`, which adds
-`ResourceRoutes`' `/report` (a 250 ms report behind a `Bulkhead(2)`); it switches to `java VirtualServer`
-by itself once `ResourceRoutes.class` exists.
+JDK 25 the script records that half only; with JDK 21 and `JAVA25_HOME` it records both. The server is
+`java VirtualServer <port> 2000`, serving Appendix G's `ResourceRoutes`; `/report` is its 250 ms report
+behind a `Bulkhead(2)`.
 
 ## Provenance
 
 - `source/VirtualServer.java` was **reconstructed for this edition**: the book prints two excerpts
   (Listings 22.1 and 22.2), placed verbatim at the line numbers their captions give (lines 39–53 and 57–63
   of 90); the rest follows an earlier draft of the manuscript. Author review required.
-  `src/VirtualServer.java` is a copy of it for this chapter. Its `main` carries an `INTEGRATION` marker:
-  with `ResourceRoutes` it becomes `new VirtualServer(port, ResourceRoutes.create(dashboard), cap)` inside
-  a `try` that also owns a `Dashboard`.
+  `src/VirtualServer.java` is a copy of it for this chapter. Its `main` serves
+  `ResourceRoutes.create(dashboard)` inside a `try` that also owns a `Dashboard`, like Appendix G's
+  `LoomServer.main`.
 - `source/VirtualThreadLab.java` is not printed in this edition (only its output); it follows the earlier
   draft of the manuscript. Author review required.
 - `source/VirtualServerTest.java` was written for this edition from section 22.6 and Appendix D; as

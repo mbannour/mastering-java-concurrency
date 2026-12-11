@@ -1,1 +1,1 @@
-opened 1000 silent connections in 1.2 s
+opened 1000 silent connections in 1.0 s
