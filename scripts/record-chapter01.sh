@@ -80,7 +80,7 @@ echo "-- Break it: the visitor who says nothing"
 start_bg step5-silent-client nc 127.0.0.1 "$P" </dev/null; SILENT=$LAST_PID
 sleep 0.5
 run_shell step5-silent-health "curl -sS -v --max-time 5 http://127.0.0.1:$P/health"
-observe "$TRANSCRIPTS/step5-silent-health.txt" "Connected to 127\.0\.0\.1 .*port $P" "the health check connects while the silent client holds the server"
+observe "$TRANSCRIPTS/step5-silent-health.txt" "(Connected to|Established connection to) 127\.0\.0\.1 .*port $P" "the health check connects while the silent client holds the server"
 observe "$TRANSCRIPTS/step5-silent-health.txt" 'Operation timed out after [0-9]+ milliseconds with 0 bytes received' "and receives nothing in five seconds"
 stop_bg "$SILENT"
 start_bg step5-silent-client nc 127.0.0.1 "$P" </dev/null; SILENT=$LAST_PID
