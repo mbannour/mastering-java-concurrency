@@ -1,0 +1,9 @@
+$ java -cp /tmp/chapter19-build.Rs84vL/steps:/tmp/chapter19-build.Rs84vL/source BufferLab
+allocate(16)                     position=0   limit=16  capacity=16  remaining=16
+put 6 bytes (a read from a socket) position=6   limit=16  capacity=16  remaining=10
+flip()                           position=0   limit=6   capacity=16  remaining=6
+get 3 bytes: "GET"               position=3   limit=6   capacity=16  remaining=3
+compact()                        position=3   limit=16  capacity=16  remaining=13
+put 5 more bytes                 position=8   limit=16  capacity=16  remaining=8
+clear()                          position=0   limit=16  capacity=16  remaining=16
+after clear(), byte 0 is still ' ': clear() erases nothing

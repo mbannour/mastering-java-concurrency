@@ -1,0 +1,3 @@
+$ { curl -s -o /dev/null -w 'work:   %{http_code} after %{time_total} s\n' http://127.0.0.1:41860/work & sleep 0.2; curl -s -o /dev/null -w 'health: %{http_code} after %{time_total} s\n' http://127.0.0.1:41860/health; wait; } | perl -pe 's/after ([0-9]+\.[0-9]+) s/sprintf("after %.1f s", $1)/ge'
+health: 200 after 0.0 s
+work:   200 after 1.0 s
