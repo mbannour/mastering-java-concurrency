@@ -1,2 +1,2 @@
-$ curl -s -w '\n' http://127.0.0.1:40820/config
+$ curl -s -w '\n' http://127.0.0.1:41320/config
 1:LoomServer:false:reports,search

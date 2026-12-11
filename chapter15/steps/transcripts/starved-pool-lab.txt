@@ -1,0 +1,3 @@
+$ java -cp out StarvedPoolLab
+outer waited 500 ms for inner and gave up; inner had started: false; deadlock detector reports: nothing
+with a second worker: inner returned 42

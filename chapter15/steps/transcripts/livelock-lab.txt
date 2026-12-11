@@ -1,0 +1,3 @@
+$ java -cp out LivelockLab
+opposite order, retry in step: 2000 attempts, 0 completed, nobody ever blocked
+same order, retry in step:     2000 attempts, 1000 completed, nobody ever blocked

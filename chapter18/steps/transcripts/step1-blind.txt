@@ -1,0 +1,16 @@
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39572/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39572/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39572/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39572/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39572/fast
+200 /fast
+$ (two slow requests and a buggy one, concurrently)
+200 /slow after 1.203183 s
+500 /buggy
+200 /slow after 1.204456 s
+$ curl -s -w '\n' http://127.0.0.1:39572/health
+UP

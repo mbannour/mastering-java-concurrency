@@ -1,0 +1,7 @@
+$ java -cp out HistogramLab
+keeping every latency: 2000 requests/s for a day = 172,800,000 samples = 1,382 MB as a long[]
+keeping six counters:  48 bytes, on any day
+
+10 ms exactly, and 10 ms + 1 ns: [1, 1, 0, 0, 0, 0]
+95 x 4 ms, 3 x 180 ms, 2 x 420 ms (failed): [95, 0, 0, 5, 0, 0] completed=100 failed=2
+the 99th percentile is somewhere in the bucket 100-500 ms (the true value was 420 ms)

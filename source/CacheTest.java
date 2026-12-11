@@ -34,6 +34,10 @@ public class CacheTest {
     return request(server.port(), path);
   }
 
+  static String request(DeadlineServer server, String path) throws IOException {
+    return request(server.port(), path);
+  }
+
   static void singleFlight(boolean virtual) throws Exception {
     var cache = new ReportCache<String, String>(2, 1, 100, () -> 0L);
     var entered = new CountDownLatch(1);

@@ -1,0 +1,3 @@
+$ java -cp out OrderLab
+both threads finished all 200000 attempts: true
+   172778 moved a unit, the others found the source account empty; balances 0 + 2000 = 2000

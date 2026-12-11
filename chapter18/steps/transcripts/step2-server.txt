@@ -1,0 +1,9 @@
+Step2Observable listening on port 39942
+{"event":"dispatch","time":"...","request_id":1,"status":200,"duration_ns":203688996}
+{"event":"dispatch","time":"...","request_id":2,"status":200,"duration_ns":7600}
+{"event":"dispatch","time":"...","request_id":3,"status":200,"duration_ns":9800}
+{"event":"dispatch","time":"...","request_id":4,"status":200,"duration_ns":9500}
+{"event":"dispatch","time":"...","request_id":5,"status":200,"duration_ns":12900}
+{"event":"dispatch","time":"...","request_id":8,"status":500,"duration_ns":75400}
+{"event":"dispatch","time":"...","request_id":6,"status":200,"duration_ns":1201264575}
+{"event":"dispatch","time":"...","request_id":7,"status":200,"duration_ns":1200227775}

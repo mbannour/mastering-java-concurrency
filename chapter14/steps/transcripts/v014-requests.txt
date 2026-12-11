@@ -1,6 +1,6 @@
-$ for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} after %{time_total} s\n' http://127.0.0.1:39920/gate-work & done; wait
-200 after 0.103981 s
-200 after 0.103961 s
-200 after 0.204931 s
-$ curl -s -w '\n' http://127.0.0.1:39920/gate-stats
+$ for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} after %{time_total} s\n' http://127.0.0.1:39652/gate-work & done; wait
+200 after 0.103291 s
+200 after 0.103861 s
+200 after 0.203354 s
+$ curl -s -w '\n' http://127.0.0.1:39652/gate-stats
 available=2

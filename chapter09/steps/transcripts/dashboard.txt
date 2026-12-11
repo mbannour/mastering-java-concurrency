@@ -1,2 +1,2 @@
-$ curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:38014/dashboard
-Not found   (after 0.002173 s)
+$ curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:38048/dashboard
+profile / activity   (after 0.153829 s)

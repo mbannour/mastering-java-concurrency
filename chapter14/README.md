@@ -60,11 +60,8 @@ bash scripts/record-chapter14.sh
 ```
 
 The report is [`steps/VERIFICATION.md`](steps/VERIFICATION.md). As in Chapter 13, one `/gate-work`
-request precedes the three simultaneous ones. The server step runs `java -cp out LoomServer` once `ResourceRoutes` (Appendix G) is part of
-`source/`. Until then `LoomServer.main` serves only the Chapter 4 routes, and the script starts
-`scripts/harness/Part3Server.java` instead: the same Part III route handlers, built with the same
-classes, served through `LoomServer.handle` with one virtual thread per connection. The transcript
-of the server log says which one ran.
+request precedes the three simultaneous ones. The server step runs `java -cp out LoomServer`: Appendix G's `main`, a `DeadlineServer` with
+four workers serving `ResourceRoutes`.
 
 ## Provenance
 
