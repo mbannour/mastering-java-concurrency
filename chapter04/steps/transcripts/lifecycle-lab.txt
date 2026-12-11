@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter04-build.xCWjHC/steps LifecycleLab
+$ java -cp /tmp/chapter04-build.WAhrPB/steps LifecycleLab
 Idle server, then close():
    run() returned normally
 One silent client connected, then close() twice:

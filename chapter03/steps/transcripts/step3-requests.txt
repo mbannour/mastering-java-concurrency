@@ -1,6 +1,6 @@
-$ printf 'GET /hello HTTP/1.1\r\n\r\n' | nc 127.0.0.1 40392 | head -1
+$ printf 'GET /hello HTTP/1.1\r\n\r\n' | nc 127.0.0.1 41356 | head -1
 HTTP/1.1 400 Bad Request
-$ curl -sS -w '\n' http://127.0.0.1:40392/hello
+$ curl -sS -w '\n' http://127.0.0.1:41356/hello
 Hello World
-$ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:40392/$(printf 'a%.0s' $(seq 3000))
+$ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:41356/$(printf 'a%.0s' $(seq 3000))
 404

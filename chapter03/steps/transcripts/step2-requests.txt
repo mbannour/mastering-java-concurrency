@@ -1,8 +1,8 @@
-$ printf 'GET /hello HTTP/1.1\r\n\r\n' | nc 127.0.0.1 38484 | head -1
+$ printf 'GET /hello HTTP/1.1\r\n\r\n' | nc 127.0.0.1 39224 | head -1
 HTTP/1.1 400 Bad Request
-$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\nContent-Length: 50\r\n\r\n' | nc 127.0.0.1 38484 | head -1
+$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\nContent-Length: 50\r\n\r\n' | nc 127.0.0.1 39224 | head -1
 HTTP/1.1 400 Bad Request
-$ printf 'GET /hello HTTP/1.1\r\nHost : localhost\r\n\r\n' | nc 127.0.0.1 38484 | head -1
+$ printf 'GET /hello HTTP/1.1\r\nHost : localhost\r\n\r\n' | nc 127.0.0.1 39224 | head -1
 HTTP/1.1 400 Bad Request
-$ curl -sS http://127.0.0.1:38484/hello
+$ curl -sS http://127.0.0.1:39224/hello
 Hello World

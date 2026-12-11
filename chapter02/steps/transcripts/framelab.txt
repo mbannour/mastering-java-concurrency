@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter02-build.HWJTPX/steps FrameLab
+$ java -cp /tmp/chapter02-build.E5b0Ql/steps FrameLab
 header, 3-byte body, header, clean end: 103 of 103 fragmentations gave the same frames
 header of 27 bytes, limit 27: accepted
 header of 27 bytes, limit 26: TooLarge

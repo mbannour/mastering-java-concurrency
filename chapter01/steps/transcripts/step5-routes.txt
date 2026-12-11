@@ -1,11 +1,11 @@
-$ curl -i -sS http://127.0.0.1:39476/hello
+$ curl -i -sS http://127.0.0.1:40360/hello
 HTTP/1.1 200 OK
 Content-Type: text/plain; charset=utf-8
 Content-Length: 12
 Connection: close
 
 Hello World
-$ curl -sS http://127.0.0.1:39476/health
+$ curl -sS http://127.0.0.1:40360/health
 UP
-$ curl -sS http://127.0.0.1:39476/goodbye
+$ curl -sS http://127.0.0.1:40360/goodbye
 Not found

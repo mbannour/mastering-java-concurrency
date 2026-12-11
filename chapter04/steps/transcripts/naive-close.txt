@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter04-build.xCWjHC/steps Step3NaiveClose
+$ java -cp /tmp/chapter04-build.WAhrPB/steps Step3NaiveClose
 Idle server, then close():
    run() threw SocketException: Socket closed
 One silent client connected, then close():

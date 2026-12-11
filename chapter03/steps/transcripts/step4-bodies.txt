@@ -1,14 +1,14 @@
-$ curl -sS -w '\n' -d hello http://127.0.0.1:39424/echo
+$ curl -sS -w '\n' -d hello http://127.0.0.1:38898/echo
 hello
-$ printf 'POST /echo HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4294967301\r\n\r\nhello' | nc 127.0.0.1 39424 | head -1
+$ printf 'POST /echo HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4294967301\r\n\r\nhello' | nc 127.0.0.1 38898 | head -1
 HTTP/1.1 413 Content Too Large
-$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello' | nc 127.0.0.1 39424 | head -1
+$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello' | nc 127.0.0.1 38898 | head -1
 HTTP/1.1 400 Bad Request
-$ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Transfer-Encoding: chunked' -d hello http://127.0.0.1:39424/echo
+$ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Transfer-Encoding: chunked' -d hello http://127.0.0.1:38898/echo
 400
-$ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Expect: 100-continue' -d hello http://127.0.0.1:39424/echo
+$ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Expect: 100-continue' -d hello http://127.0.0.1:38898/echo
 417
-$ curl -sS -I http://127.0.0.1:39424/hello
+$ curl -sS -I http://127.0.0.1:38898/hello
 HTTP/1.1 200 OK
 Content-Type: text/plain; charset=utf-8
 Content-Length: 11

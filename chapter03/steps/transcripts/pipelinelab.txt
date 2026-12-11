@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter03-build.fxDekP/steps PipelineLab
+$ java -cp /tmp/chapter03-build.rB540m/steps PipelineLab
 Both requests delivered by one read.
    new reader per request: /hello, then nothing (end of stream)
    one reader for both:    /hello, then /health

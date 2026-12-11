@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter03-build.fxDekP/steps LengthLab
+$ java -cp /tmp/chapter03-build.rB540m/steps LengthLab
 Content-Length: 5
    Integer.parseInt        -> 5
    digits, checked after   -> 5   accepted

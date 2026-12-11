@@ -1,4 +1,4 @@
-$ printf 'GET /hello HTTP/1.1\r\n\r\n' | nc 127.0.0.1 39364 | head -1
+$ printf 'GET /hello HTTP/1.1\r\n\r\n' | nc 127.0.0.1 40582 | head -1
 HTTP/1.1 200 OK
-$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\nContent-Length: 50\r\n\r\n' | nc 127.0.0.1 39364 | head -1
+$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\nContent-Length: 50\r\n\r\n' | nc 127.0.0.1 40582 | head -1
 HTTP/1.1 200 OK

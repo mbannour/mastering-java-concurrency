@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter02-build.HWJTPX/steps Step5Reader
+$ java -cp /tmp/chapter02-build.E5b0Ql/steps Step5Reader
 Everything in one read:
   first call : GET /first HTTP/1.1  (40 bytes)
   second call: GET /second HTTP/1.1  (41 bytes)

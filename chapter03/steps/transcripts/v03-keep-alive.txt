@@ -1,4 +1,4 @@
-$ curl -sS -H 'Connection: keep-alive' -w '%{http_code} new connections: %{num_connects}\n' -o /dev/null http://127.0.0.1:38448/hello -o /dev/null http://127.0.0.1:38448/health -o /dev/null http://127.0.0.1:38448/hello -o /dev/null http://127.0.0.1:38448/health -o /dev/null http://127.0.0.1:38448/hello
+$ curl -sS -H 'Connection: keep-alive' -w '%{http_code} new connections: %{num_connects}\n' -o /dev/null http://127.0.0.1:39514/hello -o /dev/null http://127.0.0.1:39514/health -o /dev/null http://127.0.0.1:39514/hello -o /dev/null http://127.0.0.1:39514/health -o /dev/null http://127.0.0.1:39514/hello
 200 new connections: 1
 200 new connections: 0
 200 new connections: 0

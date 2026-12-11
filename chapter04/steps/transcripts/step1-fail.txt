@@ -1,4 +1,4 @@
-$ curl -sS http://127.0.0.1:39864/fail
+$ curl -sS http://127.0.0.1:39106/fail
 curl: (52) Empty reply from server
-$ curl -sS http://127.0.0.1:39864/health
-curl: (7) Failed to connect to 127.0.0.1 port 39864 after 0 ms: Couldn't connect to server
+$ curl -sS http://127.0.0.1:39106/health
+curl: (7) Failed to connect to 127.0.0.1 port 39106 after 0 ms: Couldn't connect to server
