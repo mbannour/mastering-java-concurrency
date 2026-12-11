@@ -1,4 +1,4 @@
-$ java -cp /tmp/chapter09-build.tYJl8m/out ComposeLab
+$ java -cp /tmp/chapter09-build.Pg1W4N/out ComposeLab
 a = 3:  thenApply -> 4, thenCompose -> 6, thenCombine done: false, allOf done: false
 b = 5:  thenCombine -> 8, allOf done: true
 thenApply ran on:            main

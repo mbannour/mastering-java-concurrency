@@ -1,0 +1,6 @@
+$ java -cp out DeadlockLab
+platform threads, one second later: A alive true, B alive true, balances 1000 / 1000
+   the JVM's deadlock detector reports: transfer-A waits for a lock owned by transfer-B
+   the JVM's deadlock detector reports: transfer-B waits for a lock owned by transfer-A
+virtual threads, one second later: A alive true, B alive true, balances 1000 / 1000
+   the JVM's deadlock detector reports: nothing

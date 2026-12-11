@@ -1,10 +1,10 @@
-# Helpers shared by scripts/record-chapter10.sh to record-chapter14.sh.
+# Helpers shared by scripts/record-chapter10.sh to record-chapter18.sh.
 # Source it after lib.sh, part1-helpers.sh and chapter_begin.
 #
 #   compile_chapter_steps          compiles source/ into $BUILD/out, then chapterNN/steps/*.java against it
 #                                  (the book's `javac -d out source/*.java; javac -cp out -d out ...`)
-#   start_loomserver NAME          starts the server the chapter calls `java -cp out LoomServer` on a free
-#                                  port P, logging to NAME.txt, and waits until it is listening
+#   start_loomserver NAME          starts `java -cp out LoomServer P` (Appendix G's main: DeadlineServer and
+#                                  ResourceRoutes) on a free port P, logging to NAME.txt, and waits until it is listening
 #   run_lab NAME CLASS             runs one step program and records `$ java -cp out CLASS` and its output
 
 OUT=""
@@ -26,18 +26,10 @@ compile_chapter_steps() {
   cat "$log"
 }
 
-# Until ResourceRoutes (Appendix G) is part of source/, LoomServer.main serves only the Chapter 4 routes;
-# the Part III routes are then served by scripts/harness/Part3Server.java over the same classes.
 start_loomserver() {
   local name="$1"
   P=$(free_port)
-  if [[ -f "$OUT/ResourceRoutes.class" ]]; then
-    start_bg "$name" java -cp "$OUT" LoomServer "$P"
-  else
-    mkdir -p "$BUILD/harness"
-    javac --release 21 -Xlint:all -Werror -cp "$OUT" -d "$BUILD/harness" "$REPO_ROOT/scripts/harness/Part3Server.java"
-    start_bg "$name" java -cp "$OUT:$BUILD/harness" Part3Server "$P"
-  fi
+  start_bg "$name" java -cp "$OUT" LoomServer "$P"
   SERVER=$LAST_PID
   wait_log "$TRANSCRIPTS/$name.txt" 'listening on port'
 }

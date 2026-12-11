@@ -1,135 +1,114 @@
 # Chapter 17 — Testing Concurrent Programs
 
-PDF-derived code-like blocks, commands and output in manuscript order. Some blocks are intentionally defective or incomplete; PDF wrapping and indentation may require repair. Recovered Java files are candidates, not a verified chapter build.
+Every listing, command and transcript that Chapter 17 prints, in book order, cleaned of PDF artifacts.
+Listing code is shown as it stands in the repository file named under each caption, at the line numbers
+the book prints; it was compared with the chapter text, ignoring layout and callout markers, and matches.
+Callout markers and their notes are in the book only. The book numbers two listings 17.2; both are kept.
+Transcripts are the book's recordings; this repository's own are in `steps/transcripts/`.
 
-## Block 1 (PDF page 210)
+## Compiling and running the chapter's programs (book page 246)
 
 ```text
+javac -d out source/*.java
+javac -cp out -d out chapter17/steps/*.java
+java -cp out LuckyTestLab
+```
+
+## LuckyTestLab (book page 246)
+
+```text
+$ java -cp out LuckyTestLab
+sequential test:                     noticed the bug in 0 of 20 runs
+stress test, 4 threads x 50 opens:   noticed the bug in 1 of 20 runs
+two threads held at a barrier:       noticed the bug in 20 of 20 runs
+```
+
+## SleepTestLab (book page 247)
+
+```text
+java -cp out SleepTestLab
+
+$ java -cp out SleepTestLab
+test that sleeps 50 ms, then checks:    FAILED: the second acquire was not refused
+test that waits for the worker's signal: passed
+```
+
+## Waiting for the worker's signal (fragment) (book page 248)
+
+Status: fragment; the same pattern is in `chapter17/steps/SleepTestLab.java`.
+
+```java
 var entered = new CountDownLatch(1);
-var release = new CountDownLatch(1);
-// Worker: entered.countDown(); release.await();
-// Coordinator:
-try {
-  if (!entered.await(3, TimeUnit.SECONDS))
-      throw new AssertionError("checkpoint not reached");
-  // inspect state; trigger competing operation
-} finally {
-  release.countDown();
-}
+...
+permits.acquire();
+entered.countDown();                              // worker: "I hold the permit"
+...
+if (!entered.await(5, TimeUnit.SECONDS)) fail();  // test: wait for that, with a limit
 ```
 
-## Listing 17.1 ConcurrencyTestingLab.java — compiled and run on JDK 21: all groups pass (PDF page 212)
+## Listing 17.1 ConcurrencyTestingLab.java (lines 12–31 of 104) — building the race instead of hoping for it
 
-```text
-  import java.util.concurrent.*;
-  import java.util.concurrent.atomic.*;
-  import java.util.*;
-  /** Test-only experiments; no fault-injection endpoint in the CLI server. */
-  final class ConcurrencyTestingLab {
-    static void check(boolean ok) { if (!ok) throw new AssertionError(); }
-    static Deadline budget() { return Deadline.after(5, TimeUnit.SECONDS); }
-    static ExecutorService executor(boolean virtual) {
-      return virtual ? Executors.newVirtualThreadPerTaskExecutor()
-          : Executors.newFixedThreadPool(4);
-    }
-    static void race(boolean virtual) throws Exception {
-      var counter = new AtomicInteger(100);
-      var barrier = new CyclicBarrier(2);
-      try (var ex = executor(virtual)) {
+Book page 249. Status: excerpt; the same lines of `source/ConcurrencyTestingLab.java`.
 
-
-Callable<Void> split = () -> {
-   int old = counter.get();
-   barrier.await(3, TimeUnit.SECONDS);
-   counter.set(old + 1);
-   return null;
-};
-var a = ex.submit(split); var b = ex.submit(split);
-a.get(5, TimeUnit.SECONDS); b.get(5, TimeUnit.SECONDS);
-check(counter.get() == 101);
-counter.set(100);
-a = ex.submit(() -> { counter.incrementAndGet(); return null; });
-b = ex.submit(() -> { counter.incrementAndGet(); return null; });
-a.get(5, TimeUnit.SECONDS); b.get(5, TimeUnit.SECONDS);
-check(counter.get() == 102);
-```
-
-## Block 3 (PDF page 213)
-
-```text
-var futures = new ArrayList<Future<?>>();
-for (int w=0; w<4; w++) futures.add(ex.submit(() -> {
-  try {
-     for (int round=0; round<100; round++) {
-       int p = phase.arrive();
-       phase.awaitAdvanceInterruptibly(p, 5, TimeUnit.SECONDS);
-       check(gate.acquire(budget()));
-       try {
-         int n = active.incrementAndGet();
-         try { peak.accumulateAndGet(n, Math::max); check(n<=2); }
-         finally { active.decrementAndGet(); }
-         completed.incrementAndGet();
-       } finally { gate.release(); }
-     }
-  } finally { phase.arriveAndDeregister(); }
-  return null;
-}));
-for (var f : futures) f.get(20, TimeUnit.SECONDS);
-```
-
-## Block 4 (PDF page 213)
-
-```text
-  virtual + ", peak=" + peak.get());
-```
-
-## Block 5 (PDF page 214)
-
-```text
-        var entered = new CountDownLatch(1);
-        var release = new CountDownLatch(1);
-        var calls = new AtomicInteger();
-        var route = bulk.protect(r -> {
-          if (calls.incrementAndGet()==1) {
-            entered.countDown();
-            try { check(release.await(5, TimeUnit.SECONDS)); }
-            catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new
-                  IllegalStateException(e); }
-            throw new IllegalStateException("injected failure");
-          }
-          return HttpResponse.text(200,"OK","recovered");
-        });
-        var router = new Router.Builder().metrics(metrics).add("GET","/fault",route).build();
-        try (var server = new DeadlineServer(0,router,2,4,2000,10000);
-        var ex = Executors.newSingleThreadExecutor()) {
-          var loop = CancellationTest.start(server);
-          try {
-            var first = ex.submit(() -> CacheTest.request(server,"/fault"));
-            check(entered.await(3,TimeUnit.SECONDS));
-            check(bulk.available()==0);
-            check(CacheTest.request(server,"/fault").contains("503"));
-            release.countDown();
-            check(first.get(5,TimeUnit.SECONDS).contains("500"));
-            check(CacheTest.request(server,"/fault").contains("recovered"));
-            var s=metrics.snapshot();
-            check(s.started()==3 && s.completed()==3 && s.active()==0 && s.failed()==2);
-            check(bulk.available()==1 && bulk.rejected()==1);
-          } finally { release.countDown(); server.beginDrain(); }
-          loop.get(5,TimeUnit.SECONDS);
-          check(server.awaitTermination(5,TimeUnit.SECONDS));
-        }
-        System.out.println("PASS real TCP injected failure, overload, permit and metrics recovery");
-      }
-      public static void main(String[] args) throws Exception {
-        for (boolean v : new boolean[]{false,true}) { race(v); phases(v); }
-        fault();
-      }
+```java
+static void race(boolean virtual) throws Exception {
+  var counter = new AtomicInteger(100);
+  var barrier = new CyclicBarrier(2);
+  try (var ex = executor(virtual)) {
+    Callable<Void> split = () -> {
+      int old = counter.get();
+      barrier.await(3, TimeUnit.SECONDS);
+      counter.set(old + 1);
+      return null;
+    };
+    var a = ex.submit(split); var b = ex.submit(split);
+    a.get(5, TimeUnit.SECONDS); b.get(5, TimeUnit.SECONDS);
+    check(counter.get() == 101);
+    counter.set(100);
+    a = ex.submit(() -> { counter.incrementAndGet(); return null; });
+    b = ex.submit(() -> { counter.incrementAndGet(); return null; });
+    a.get(5, TimeUnit.SECONDS); b.get(5, TimeUnit.SECONDS);
+    check(counter.get() == 102);
   }
+  System.out.println("PASS controlled split update and atomic repair: " + virtual);
 ```
 
-## Listing 17.2 SplitUpdate.java — requires the JCStress harness; not executed for this edition (PDF page 215)
+## Listing 17.2 ConcurrencyTestingLab.java (lines 84–94 of 104) — one failure, three requests, every counter checked
+
+Book page 251. Status: excerpt; the same lines of `source/ConcurrencyTestingLab.java`.
+
+```java
+  var first = ex.submit(() -> CacheTest.request(server,"/fault"));
+  check(entered.await(3,TimeUnit.SECONDS));
+  check(bulk.available()==0);
+  check(CacheTest.request(server,"/fault").contains("503"));
+  release.countDown();
+  check(first.get(5,TimeUnit.SECONDS).contains("500"));
+  check(CacheTest.request(server,"/fault").contains("recovered"));
+  var s=metrics.snapshot();
+  check(s.started()==3 && s.completed()==3 && s.active()==0 && s.failed()==2);
+  check(bulk.available()==1 && bulk.rejected()==1);
+} finally { release.countDown(); server.beginDrain(); }
+```
+
+## ConcurrencyTestingLab (book page 251)
 
 ```text
+java -cp out ConcurrencyTestingLab
+
+$ java -cp out ConcurrencyTestingLab
+PASS controlled split update and atomic repair: false
+PASS 100 phased rounds, 400 admissions, capacity and cleanup: false, peak=2
+PASS controlled split update and atomic repair: true
+PASS 100 phased rounds, 400 admissions, capacity and cleanup: true, peak=2
+PASS real TCP injected failure, overload, permit and metrics recovery
+```
+
+## Listing 17.2 SplitUpdate.java — requires the JCStress harness; not executed for this edition
+
+Book page 252. Status: complete listing, verbatim in `source/jcstress-lab/SplitUpdate.java`. It needs the JCStress harness, so it is not compiled by `scripts/compile-chapter.sh` or CI; see `source/jcstress-lab/README.md`.
+
+```java
 package loomlab;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.openjdk.jcstress.annotations.*;
@@ -147,23 +126,4 @@ public class SplitUpdate {
   @Actor public void second() { counter.set(counter.get()+1); }
   @Arbiter public void observe(I_Result r) { r.r1 = counter.get(); }
 }
-```
-
-## Block 7 (PDF page 215)
-
-```text
-PASS controlled split update and atomic repair: false
-PASS 100 phased rounds, 400 admissions, capacity and cleanup: false, peak=2
-PASS controlled split update and atomic repair: true
-PASS 100 phased rounds, 400 admissions, capacity and cleanup: true, peak=2
-PASS real TCP injected failure, overload, permit and metrics recovery
-```
-
-## Block 8 (PDF page 216)
-
-```text
-  bash run-tests.sh
-  mkdir -p build
-  javac --release 21 -Xlint:all -d build src/*.java
-  java -cp build ConcurrencyTestingLab
 ```

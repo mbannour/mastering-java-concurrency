@@ -1,0 +1,4 @@
+$ java -cp out LuckyTestLab
+sequential test:                     noticed the bug in 0 of 20 runs
+stress test, 4 threads x 50 opens:   noticed the bug in 12 of 20 runs
+two threads held at a barrier:       noticed the bug in 20 of 20 runs

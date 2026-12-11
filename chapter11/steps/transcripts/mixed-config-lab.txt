@@ -1,4 +1,4 @@
 $ java -cp out MixedConfigLab
-two volatile fields:  164542 of 1000000 readings mixed two editions
+two volatile fields:  98799 of 1000000 readings mixed two editions
 one snapshot reference: 0 mixed, 0 went back to an older version
-a late publisher offers version 57316 when the current is 57317: accepted = false
+a late publisher offers version 40289 when the current is 40290: accepted = false

@@ -1,0 +1,20 @@
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39942/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39942/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39942/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39942/fast
+200 /fast
+$ curl -s -o /dev/null -w '%{http_code} /fast\n' http://127.0.0.1:39942/fast
+200 /fast
+$ (two slow requests and a buggy one, concurrently)
+200 /slow after 1.204547 s
+500 /buggy
+200 /slow after 1.203112 s
+$ curl -s http://127.0.0.1:39942/telemetry | grep -v -e '^heap_used=' -e '^platform_threads='
+completed=8
+failed=1
+buckets=[5, 0, 0, 1, 0, 2]
+$ curl -s -w '\n' http://127.0.0.1:39942/ready
+READY

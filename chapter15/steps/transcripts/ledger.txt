@@ -1,0 +1,8 @@
+$ curl -s -w '\n' -X POST http://127.0.0.1:40636/ledger/forward
+Transferred
+$ curl -s -w '\n' -X POST http://127.0.0.1:40636/ledger/reverse
+Transferred
+$ curl -s -w '\n' -X POST http://127.0.0.1:40636/ledger/forward
+Transferred
+$ curl -s -w '\n' http://127.0.0.1:40636/ledger
+Snapshot[first=999, second=1001]

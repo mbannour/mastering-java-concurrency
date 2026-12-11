@@ -1,5 +1,5 @@
 $ java -cp out StampedeLab
-get, load, put:   the report was produced 50 times for 50 clients (106 ms)
-computeIfAbsent:  the report was produced  1 times for 50 clients (106 ms)
-ReportCache:      the report was produced  1 times for 50 clients (109 ms)
+get, load, put:   the report was produced 50 times for 50 clients (104 ms)
+computeIfAbsent:  the report was produced  1 times for 50 clients (105 ms)
+ReportCache:      the report was produced  1 times for 50 clients (107 ms)
 Stats[entries=1, flights=0, hits=0, joins=49, loads=1, evictions=0]

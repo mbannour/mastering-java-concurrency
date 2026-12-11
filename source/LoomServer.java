@@ -71,10 +71,19 @@ public final class LoomServer {
       } catch (SocketException e) { if (!listener.isClosed()) throw e; }
     }
   }
+  @SuppressWarnings("try")
   public static void main(String[] args) throws Exception {
-    // INTEGRATION: replaced by the Appendix G main once Parts II–IV exist
     int port = args.length > 0 ? Integer.parseInt(args[0]) : 8080;
-    try (var server = new ManagedServer(port, Router.defaults())) {
+    int workers = args.length > 1 ? Integer.parseInt(args[1]) : 4;
+    int queue = args.length > 2 ? Integer.parseInt(args[2]) : 16;
+    try (var dashboard = new Dashboard();
+         var server = new DeadlineServer(port, ResourceRoutes.create(dashboard),
+             workers, queue, 2000, 10000)) {
+      Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        try { server.shutdownGracefully(3, 2); }
+        catch (IOException | InterruptedException e) { /* best effort */ }
+        finally { dashboard.close(); }
+      }));
       System.out.println("LoomServer listening on port " + server.port());
       server.run();
     }

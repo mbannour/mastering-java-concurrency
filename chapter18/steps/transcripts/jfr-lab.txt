@@ -1,0 +1,7 @@
+$ java -cp out JfrLab
+recording written: dispatch.jfr, 220 KB
+  loomserver.Dispatch  requestId=1  status=200  thread=main
+  loomserver.Dispatch  requestId=2  status=404  thread=main
+  loomserver.Dispatch  requestId=3  status=503  thread=main
+  loomserver.Dispatch  requestId=4  status=500  thread=main
+log lines written: 4; histogram completed=4 failed=2
