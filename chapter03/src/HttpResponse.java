@@ -1,6 +1,5 @@
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-
 record HttpResponse(int status, String reason, byte[] body,
     String contentType, String allow) {
   HttpResponse { body = body.clone(); }
@@ -20,7 +19,5 @@ record HttpResponse(int status, String reason, byte[] body,
     out.write(fields.getBytes(StandardCharsets.US_ASCII));
     if (!head) out.write(body);
     out.flush();
-
-
-    }
+  }
 }

@@ -1,0 +1,1 @@
+v0.6 listening on port 39744 with 2 workers and 2 queue slots

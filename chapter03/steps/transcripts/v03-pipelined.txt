@@ -1,0 +1,4 @@
+$ printf 'GET /hello HTTP/1.1\r\nHost: localhost\r\nConnection: keep-alive\r\n\r\nGET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' | nc 127.0.0.1 39514 | grep -E '^(HTTP|Hello|UP)'
+HTTP/1.1 200 OK
+Hello WorldHTTP/1.1 200 OK
+UP

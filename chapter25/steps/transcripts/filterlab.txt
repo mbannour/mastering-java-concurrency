@@ -1,0 +1,13 @@
+$ java -cp out FilterLab
+filters A, B around the endpoint:
+   A enters
+   B enters
+   endpoint runs
+   B exits
+   A exits
+   -> status 200
+filter B answers without calling next:
+   A enters
+   B refuses
+   A exits
+   -> status 403

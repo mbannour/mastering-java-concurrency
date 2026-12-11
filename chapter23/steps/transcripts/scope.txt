@@ -1,0 +1,4 @@
+$ java -cp out ScopeLab
+both succeed (80 and 120 ms):  Profile | Activity after 0.1 s; children still running: 0, interrupted: 0
+one fails after 10 ms:         failed: Activity service down after 0.0 s; children still running: 0, interrupted: 1
+both need 2 s, budget 300 ms:  timed out after 0.3 s; children still running: 0, interrupted: 2

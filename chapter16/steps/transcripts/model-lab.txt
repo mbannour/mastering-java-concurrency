@@ -1,0 +1,13 @@
+$ java -cp out ModelLab
+Amdahl's Law: speedup on N execution units
+   serial part     N=2     N=4     N=8    N=64   limit
+    20%           1.67    2.50    3.33    4.71     5.0
+     5%           1.90    3.48    5.93   15.42    20.0
+
+Little's Law: requests inside = rate x time inside
+   200 requests/s x 50 ms = 10 requests inside on average
+   200 requests/s x 200 ms = 40 requests inside on average
+
+A 1 s stall, intended load one request every 10 ms for 2 s
+   client waits for each reply:  101 samples, p50 1 ms, p90 1 ms, p99 1 ms
+   measured from when each was due: 200 samples, p50 1 ms, p90 801 ms, p99 981 ms

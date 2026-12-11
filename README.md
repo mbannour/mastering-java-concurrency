@@ -2,15 +2,46 @@
 
 Companion repository for Mohamed Ali Bannour's book, covering LoomServer v1.0, Java 21 and Java 25.
 
-## Status: 446-page revised manuscript — synchronization pending
+## Status: rebuilt from the 446-page revised edition
 
 [![Java 21 and 25 CI](https://github.com/mbannour/mastering-java-concurrency/actions/workflows/java-ci.yml/badge.svg)](https://github.com/mbannour/mastering-java-concurrency/actions/workflows/java-ci.yml)
 
-The current repository contains historical PDF-derived source candidates, not the complete verified companion for the revised 446-page manuscript. The authoritative source archive has not yet been imported. Do not treat these historical listings as the final runnable examples.
+This repository is the book's companion, rebuilt from the revised edition itself. The original source archive was not
+available. Printed listings are reproduced verbatim at the line numbers the book gives; classes and programs that the
+book describes but does not print were written for this edition and are marked "Author review required".
+[docs/SOURCE_CHANGES.md](docs/SOURCE_CHANGES.md) lists every source file with its purpose and provenance, and each
+chapter README records its own deviations.
 
-The revised manuscript's Appendix D reports 115 intermediate programs, 162 transcripts, 86 regression PASS groups on each of Java 21 and 25, and 337 (Java 21) / 333 (Java 25) checked observations. These are manuscript-reported results, not results from this GitHub checkout.
+| | Appendix D | This repository |
+|---|---|---|
+| Intermediate programs (`chapterNN/steps/*.java`) | 115 | 115 |
+| Regression PASS groups (`scripts/run-tests.sh`), Java 21 and 25 | 86 | 86 |
+| Transcripts (`chapterNN/steps/transcripts/`) | 162 | 223 |
+| Checked observations (`chapterNN/steps/VERIFICATION.md`) | 337 | 424 |
 
-The new CI matrix checks both JDK versions and fails explicitly when the expected source tree, chapter steps or recording scripts are absent. See [synchronization checklist](BOOK-SYNC.md).
+## Layout
+
+- `source/`: the final version of every class, in one default-package tree. It compiles with
+  `javac --release 21 -Xlint:all -Werror` on JDK 21 and 25, and with `--release 25` on JDK 25.
+- `source/preview/java21`, `source/preview/java25`: the version-specific StructuredTaskScope and ScopedValue examples.
+- `source/jcstress-lab`: the JCStress examples of Chapter 17. They need the JCStress harness and are not compiled.
+- `chapterNN/`: each chapter's README, `listings.md`, complete listings in `src/`, and in `steps/` the intermediate
+  programs, transcripts and `VERIFICATION.md`.
+- `scripts/`: `run-tests.sh` (the 19 regression classes), `record-chapterNN.sh` (replays a chapter and checks its
+  observations) and `compile-chapter.sh`.
+
+## Running
+
+```bash
+javac -d out source/*.java                 # the final tree
+bash scripts/run-tests.sh                  # 86 PASS groups
+bash scripts/record-chapter07.sh           # replay one chapter; writes chapter07/steps/VERIFICATION.md
+bash scripts/compile-chapter.sh chapter04  # compile a chapter's complete listings against source/
+```
+
+The recording scripts need bash, curl, netcat-openbsd and python3. Set `JAVA25_HOME` to a JDK 25 to also record the
+Java 25 halves of Chapters 9 and 22–24. CI (`.github/workflows/java-ci.yml`) runs all of the above on Temurin
+JDK 21 and 25.
 
 ## Chapter index
 

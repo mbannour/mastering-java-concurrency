@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter21-build.oLhknD/steps:/tmp/chapter21-build.oLhknD/source CompletionLab
+read() returned after about 0 ms, on thread main; buffer.position() = 0
+a second read while the first is outstanding: ReadPendingException
+completed(5, "my context") after about 300 ms, on thread aio-1; buffer.position() = 5
+read with a 200 ms limit, silent client: failed(InterruptedByTimeoutException) after about 200 ms

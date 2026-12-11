@@ -1,0 +1,2 @@
+$ java -cp out BlockedBinLab
+put of a different key in the same bin waited 542 ms for the slow function of another key

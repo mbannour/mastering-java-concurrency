@@ -1,0 +1,8 @@
+$ java -cp out FlightLab
+t=99,  ttl 100: A1 (still fresh)
+t=100, ttl 100: A2 (expired, loaded again)
+capacity 2, after loading b and c: Stats[entries=2, flights=0, hits=1, joins=0, loads=4, evictions=1]
+a is loaded again: A3 (the oldest entry was evicted)
+k invalidated while its load was running; the next get returns: new value
+a failed load reaches the caller: backend down
+and is not cached; the next get returns: recovered

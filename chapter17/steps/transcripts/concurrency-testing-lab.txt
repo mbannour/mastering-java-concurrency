@@ -1,0 +1,6 @@
+$ java -cp out ConcurrencyTestingLab
+PASS controlled split update and atomic repair: false
+PASS 100 phased rounds, 400 admissions, capacity and cleanup: false, peak=2
+PASS controlled split update and atomic repair: true
+PASS 100 phased rounds, 400 admissions, capacity and cleanup: true, peak=2
+PASS real TCP injected failure, overload, permit and metrics recovery

@@ -1,0 +1,2 @@
+$ curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:38226/health
+UP   (after 1.727906 s)

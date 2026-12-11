@@ -1,0 +1,3 @@
+Step2FixedPool listening on port 40034
+accepted 8: 4 being served, 4 open sockets waiting
+accepted 16: 4 being served, 12 open sockets waiting

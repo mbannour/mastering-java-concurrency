@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter19-build.Rs84vL/steps:/tmp/chapter19-build.Rs84vL/source ShortWriteLab
+asked to write 8,388,608 bytes; write() returned 110,048, then 112,944, and then 0
+a server that stops here has sent 3% of the response
+keeping the remainder and writing again when there is room: 8,388,608 bytes received
+  (it took more than one write: true)

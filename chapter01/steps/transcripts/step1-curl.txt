@@ -1,0 +1,2 @@
+$ curl -sS http://127.0.0.1:38248/hello
+curl: (52) Empty reply from server

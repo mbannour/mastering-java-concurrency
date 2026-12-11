@@ -1,0 +1,4 @@
+LoomServer v0.2 listening on localhost/127.0.0.1:41700
+/127.0.0.1:PORT  GET /hello HTTP/1.1
+/127.0.0.1:PORT  GET /health HTTP/1.1
+/127.0.0.1:PORT  DELETE /hello WHATEVER

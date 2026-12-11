@@ -1,0 +1,9 @@
+$ # for each server, in its own JVM:  java -cp out <Server> <port> &  java -cp out HealthLoad <label> <port>
+16 clients x 50 requests, three trials
+                     goodput, requests/s     median    failed
+server            lowest  median highest     p99 ms  requests
+platform pool       3494    4251    4619        8.3         0
+selector            2999    3935    4043        7.9         0
+reactor             2902    3844    4025       10.9         0
+completion          2144    2563    2731       10.2         0
+virtual threads     3499    4036    5159       12.5         0

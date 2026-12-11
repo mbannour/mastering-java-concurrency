@@ -1,0 +1,3 @@
+$ java -cp out SleepTestLab
+test that sleeps 50 ms, then checks:    FAILED: the second acquire was not refused
+test that waits for the worker's signal: passed

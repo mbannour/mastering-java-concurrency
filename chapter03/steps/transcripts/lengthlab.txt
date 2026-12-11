@@ -1,0 +1,21 @@
+$ java -cp /tmp/chapter03-build.rB540m/steps LengthLab
+Content-Length: 5
+   Integer.parseInt        -> 5
+   digits, checked after   -> 5   accepted
+   digits, checked before  -> 5   accepted
+Content-Length: 16384
+   Integer.parseInt        -> 16384
+   digits, checked after   -> 16384   accepted
+   digits, checked before  -> 16384   accepted
+Content-Length: 16385
+   Integer.parseInt        -> 16385
+   digits, checked after   -> 16385   refused
+   digits, checked before  -> refused
+Content-Length: 4294967301
+   Integer.parseInt        -> NumberFormatException
+   digits, checked after   -> 5   accepted
+   digits, checked before  -> refused
+Content-Length: 99999999999999999999
+   Integer.parseInt        -> NumberFormatException
+   digits, checked after   -> 1661992959   refused
+   digits, checked before  -> refused

@@ -1,0 +1,1 @@
+$ javac --release 21 -Xlint:all -cp /tmp/chapter19-build.Rs84vL/source -d /tmp/chapter19-build.Rs84vL/steps chapter19/steps/*.java

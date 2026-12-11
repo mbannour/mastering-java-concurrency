@@ -1,0 +1,2 @@
+$ javac --release 21 -Xlint:all -d /tmp/chapter05-build.yfZ5eV/out source/*.java
+$ javac --release 21 -Xlint:all -cp /tmp/chapter05-build.yfZ5eV/out -d /tmp/chapter05-build.yfZ5eV/out chapter05/steps/*.java

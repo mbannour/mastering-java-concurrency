@@ -1,0 +1,3 @@
+$ curl -sS -w 'answered after %{time_total} s\n' http://127.0.0.1:40360/health  # the silent client is closed one second later
+UP
+answered after 0.994028 s

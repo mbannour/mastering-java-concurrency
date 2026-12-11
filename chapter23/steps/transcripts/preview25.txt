@@ -1,0 +1,5 @@
+$ $JAVA25_HOME/bin/javac --enable-preview --release 25 -d out25 preview/java25/Preview25.java
+Note: source/preview/java25/Preview25.java uses preview features of Java SE 25.
+Note: Recompile with -Xlint:preview for details.
+$ $JAVA25_HOME/bin/java --enable-preview -cp out25 Preview25
+Profile | Activity

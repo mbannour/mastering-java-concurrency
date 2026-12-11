@@ -1,0 +1,4 @@
+$ curl -sS http://127.0.0.1:39960/hello
+Hello World
+$ curl -sS http://127.0.0.1:39960/
+Hello World

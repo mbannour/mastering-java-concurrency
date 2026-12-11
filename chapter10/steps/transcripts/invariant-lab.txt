@@ -1,0 +1,4 @@
+$ java -cp out InvariantLab
+three AtomicLongs:  244359 of 1000000 snapshots broke started = active + completed
+afterwards, at rest:  started=125074 active=0 completed=125074 (consistent: true)
+one monitor (RequestMetrics): 0 of 1000000 snapshots broke it

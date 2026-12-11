@@ -1,0 +1,4 @@
+$ curl -sS -w '\n' -d 'hello again' http://127.0.0.1:39514/echo
+hello again
+$ printf 'DELETE /hello WHATEVER\r\n\r\n' | nc 127.0.0.1 39514 | head -1
+HTTP/1.1 400 Bad Request

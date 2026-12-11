@@ -1,0 +1,6 @@
+$ java -cp /tmp/chapter03-build.rB540m/steps CopyLab
+careless record, after the caller changed its own array: jello
+careless record, after a reader changed what it was given: cello
+HttpRequest, after the same two changes: hello
+HttpRequest, after the caller changed its map: localhost
+HttpRequest.headers().put: UnsupportedOperationException

@@ -1,5 +1,4 @@
 import java.util.Map;
-
 record HttpRequest(String method, String target,
     Map<String,String> headers, byte[] body,
     boolean keepAlive) {

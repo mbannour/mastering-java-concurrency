@@ -1,0 +1,4 @@
+$ java -cp /tmp/chapter08-build.ajZ6i8/out SemaphoreLab
+release on the next line: 0 of 10 permits left after 200 calls, 100 calls refused
+release in finally:       10 of 10 permits left after 200 calls, 0 calls refused
+release() with nothing acquired: 3 permits in a semaphore created with 2

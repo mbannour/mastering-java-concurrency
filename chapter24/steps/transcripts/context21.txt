@@ -1,0 +1,5 @@
+$ javac --enable-preview --release 21 -d out21 preview/java21/Context21.java
+Note: source/preview/java21/Context21.java uses preview features of Java SE 21.
+Note: Recompile with -Xlint:preview for details.
+$ java --enable-preview -cp out21 Context21
+PASS ScopedValue nesting, exceptional restoration, structured inheritance, ordinary-thread isolation

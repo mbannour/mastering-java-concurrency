@@ -1,0 +1,6 @@
+Step 1 listening on localhost/127.0.0.1:40582
+/127.0.0.1:39423  DELETE /hello WHATEVER
+/127.0.0.1:39435  DELETE /hello HTTP/1.1
+/127.0.0.1:39445  GET /hello HTTP/1.1
+/127.0.0.1:39461  GET /hello HTTP/1.1
+/127.0.0.1:39465  GET /hello HTTP/1.1

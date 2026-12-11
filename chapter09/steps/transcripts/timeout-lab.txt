@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter09-build.Pg1W4N/out TimeoutLab
+orTimeout(100 ms): the future ended with TimeoutException; the work had ended: false
+     the work ran to its end; it was interrupted: false
+cancel(true):      the future ended with CancellationException; the work had ended: false
+     the work ran to its end; it was interrupted: false

@@ -1,0 +1,7 @@
+$ java -cp /tmp/chapter02-build.E5b0Ql/steps Step5Reader
+Everything in one read:
+  first call : GET /first HTTP/1.1  (40 bytes)
+  second call: GET /second HTTP/1.1  (41 bytes)
+  third call : nothing. End of stream.
+Cut into pieces of 1, 2, 3 ... 81 bytes:
+  81 of 81 ways gave the same two requests.

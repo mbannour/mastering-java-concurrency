@@ -1,0 +1,14 @@
+$ curl -s -w '\n' http://127.0.0.1:39924/health
+UP
+$ curl -s http://127.0.0.1:39924/nothing-here -o /dev/null -w '%{http_code}\n'
+404
+$ curl -s http://127.0.0.1:39924/metrics
+started=3
+active=1
+completed=2
+failed=0
+observations=3
+$ curl -s -w '\n' -X POST -H 'X-Session-Key: alice' http://127.0.0.1:39924/session/open
+Created
+$ curl -s -w '\n' -X POST -H 'X-Session-Key: alice' http://127.0.0.1:39924/session/open
+Already registered

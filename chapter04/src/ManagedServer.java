@@ -1,6 +1,5 @@
 import java.io.*;
 import java.net.*;
-
 final class ManagedServer implements AutoCloseable {
   private final ServerSocket listener;
   private final Router router;
@@ -44,7 +43,5 @@ final class ManagedServer implements AutoCloseable {
       try { listener.close(); }
       finally { if (active != null) active.close(); }
     }
-
-
-    }
+  }
 }

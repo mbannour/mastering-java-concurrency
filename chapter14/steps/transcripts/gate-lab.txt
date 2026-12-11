@@ -1,0 +1,6 @@
+$ java -cp out GateLab
+first acquire:  true, second: true, available 0
+third, with 100 ms to wait: false after about 100 ms
+after one release, third: true
+a release too many: IllegalStateException: over-release
+8 threads x 10000 passes: most inside at once 2, available afterwards 2

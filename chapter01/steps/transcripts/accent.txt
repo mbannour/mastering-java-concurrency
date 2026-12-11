@@ -1,0 +1,2 @@
+$ curl -sS http://127.0.0.1:40782/hello
+Héllo Wörl

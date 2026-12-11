@@ -1,0 +1,7 @@
+$ java -cp /tmp/chapter03-build.rB540m/steps PipelineLab
+Both requests delivered by one read.
+   new reader per request: /hello, then nothing (end of stream)
+   one reader for both:    /hello, then /health
+The same stream cut into pieces of 1 to 124 bytes.
+   new reader per request: both requests seen in 16 of 124 cases
+   one reader for both:    both requests seen in 124 of 124 cases

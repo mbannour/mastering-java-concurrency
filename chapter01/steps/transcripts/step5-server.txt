@@ -1,0 +1,6 @@
+Listening on localhost/127.0.0.1:40360
+/127.0.0.1:40879  GET /hello HTTP/1.1
+/127.0.0.1:40883  GET /health HTTP/1.1
+/127.0.0.1:40895  GET /goodbye HTTP/1.1
+/127.0.0.1:40909  GET /health HTTP/1.1
+/127.0.0.1:41041  GET /health HTTP/1.1

@@ -1,0 +1,7 @@
+$ (printf 'GET /hel'; sleep 1; printf 'lo HTTP/1.1\r\nHost: localhost\r\n\r\n') | nc 127.0.0.1 41700
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Content-Length: 12
+Connection: close
+
+Hello World

@@ -1,0 +1,9 @@
+$ for i in 1 2 3 4 5 6 7 8; do curl -s -o /dev/null -w '%{http_code} after %{time_total} s\n' http://127.0.0.1:41860/work & done; wait
+503 after 0.009172 s
+503 after 0.008490 s
+200 after 1.005109 s
+200 after 1.006203 s
+200 after 2.005098 s
+200 after 2.006349 s
+200 after 3.005875 s
+200 after 3.006767 s

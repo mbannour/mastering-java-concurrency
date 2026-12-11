@@ -1,0 +1,6 @@
+$ curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:38294/health
+UP   (after 0.021834 s)
+$ curl -sS http://127.0.0.1:38294/health   # two silent clients hold both places
+curl: (52) Empty reply from server
+$ curl -sS -w '\n' http://127.0.0.1:38294/stats
+admitted=4 rejected=1 active=1

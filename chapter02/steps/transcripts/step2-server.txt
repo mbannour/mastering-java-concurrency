@@ -1,0 +1,7 @@
+Step 2 listening on localhost/127.0.0.1:39286
+  stopped reading after 10 read(s), 10 bytes
+/127.0.0.1:PORT  (header not complete within 2 s)
+  stopped reading after 1 read(s), 85 bytes [85]
+/127.0.0.1:PORT  GET /health HTTP/1.1
+  stopped reading after 733 read(s), 3000000 bytes
+/127.0.0.1:PORT  (header not complete within 2 s)

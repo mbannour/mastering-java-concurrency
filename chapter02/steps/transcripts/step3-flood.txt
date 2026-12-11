@@ -1,0 +1,9 @@
+$ for i in 1 2 3 4 5; do head -c 3000000 /dev/zero | tr '\0' 'a' | nc 127.0.0.1 41686 | head -1; echo "run $i done"; done
+run 1 done
+run 2 done
+HTTP/1.1 431 Request Header Fields Too Large
+run 3 done
+HTTP/1.1 431 Request Header Fields Too Large
+run 4 done
+HTTP/1.1 431 Request Header Fields Too Large
+run 5 done

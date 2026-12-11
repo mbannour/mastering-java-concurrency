@@ -1,0 +1,4 @@
+$ $JAVA25_HOME/bin/java -Djdk.virtualThreadScheduler.parallelism=2 -cp out PinningLab
+Java 25, two carrier threads, eight virtual threads sleeping 0.5 s while holding their own lock
+   inside synchronized:    0.5 s
+   inside a ReentrantLock: 0.5 s

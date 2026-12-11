@@ -1,0 +1,2 @@
+$ cmp chapter02/steps/FrameReader.java source/FrameReader.java && echo identical
+identical

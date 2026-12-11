@@ -1,0 +1,2 @@
+$ jcmd <pid> Thread.print | grep -c '^"aio-'
+2

@@ -1,0 +1,7 @@
+Step 1 listening on localhost/127.0.0.1:39780
+  header complete after 2 read(s), 40 bytes [8, 32]
+/127.0.0.1:PORT  GET /hello HTTP/1.1
+  header complete after 41 read(s), 41 bytes
+/127.0.0.1:PORT  GET /health HTTP/1.1
+  header complete after 1 read(s), 85 bytes [85]
+/127.0.0.1:PORT  GET /health HTTP/1.1

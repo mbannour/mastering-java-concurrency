@@ -1,0 +1,4 @@
+$ curl -sS http://127.0.0.1:39744/health   # two workers busy, two sockets queued
+curl: (52) Empty reply from server
+$ curl -sS -w '\n' http://127.0.0.1:39744/stats
+owned=1 queued=0 rejected=1

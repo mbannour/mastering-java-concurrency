@@ -1,0 +1,17 @@
+$ java -cp out PerformanceLab | java -cp out Summarise
+java=21.0.11, processors=16, os=amd64
+three trials each                lowest   median  highest
+AtomicLong 1 threads   M ops/s     70.2    113.9    118.3
+LongAdder  1 threads   M ops/s     68.7     69.9     73.0
+AtomicLong 2 threads   M ops/s     29.4     37.3     57.3
+LongAdder  2 threads   M ops/s    125.8    137.7    142.2
+AtomicLong 4 threads   M ops/s     25.0     32.9     34.7
+LongAdder  4 threads   M ops/s    158.1    166.3    199.1
+AtomicLong 8 threads   M ops/s     28.9     35.1     36.8
+LongAdder  8 threads   M ops/s    365.1    372.3    401.1
+/health    1 workers   req/s     2197.0   2768.0   2905.2
+                     p99 ms         4.4      6.3      8.5
+/health    4 workers   req/s     2026.4   2450.0   2669.2
+                     p99 ms         5.6      5.9      7.6
+/health    8 workers   req/s     2474.1   2542.8   2761.1
+                     p99 ms         5.5      5.8      7.3

@@ -1,0 +1,4 @@
+$ for i in 1 2 3 4 5; do curl -s http://127.0.0.1:40590/cached-report & done; wait; echo
+Report version 1Report version 1Report version 1Report version 1Report version 1
+$ curl -s -w '\n' http://127.0.0.1:40590/cache-stats
+Stats[entries=1, flights=0, hits=1, joins=3, loads=1, evictions=0]

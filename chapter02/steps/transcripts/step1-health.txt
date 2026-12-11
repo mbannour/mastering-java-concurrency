@@ -1,0 +1,3 @@
+$ curl -sS -w 'answered after %{time_total} s\n' http://127.0.0.1:39780/health  # started as soon as the slow client had connected
+UP
+answered after 7.856787 s

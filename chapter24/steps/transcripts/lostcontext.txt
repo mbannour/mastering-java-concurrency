@@ -1,0 +1,5 @@
+$ java -cp out LostContextLab
+ThreadLocal, child on its own thread:                    request B's child sees null
+InheritableThreadLocal, a new thread per task:           request B's child sees B
+InheritableThreadLocal, a pooled worker from request A:  request B's child sees A
+passed as an argument, same pooled worker:               request B's child sees B

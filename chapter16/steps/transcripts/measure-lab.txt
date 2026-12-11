@@ -1,0 +1,8 @@
+$ java -cp out MeasureLab
+the first call took 287.7 microseconds
+the same call, after 20000 more, took 16.0 microseconds
+the first call was slower by a factor of 18 (checksum true)
+
+5 of 100 requests take 1000 ms, the rest 10 ms: mean 59.5, median 10, p95 10, p99 1000
+2 of 100 requests take 1000 ms, the rest 10 ms: mean 29.8, median 10, p95 10, p99 1000
+1 of 100 requests take 1000 ms, the rest 10 ms: mean 19.9, median 10, p95 10, p99 10

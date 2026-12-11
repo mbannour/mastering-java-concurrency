@@ -1,0 +1,7 @@
+$ java -cp /tmp/chapter04-build.WAhrPB/steps Step3NaiveClose
+Idle server, then close():
+   run() threw SocketException: Socket closed
+One silent client connected, then close():
+   the client sees nothing: the connection is still open
+   run() 400 ms after close(): still running
+   run() eventually threw SocketException: Socket is closed
