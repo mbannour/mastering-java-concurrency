@@ -1,0 +1,19 @@
+$ java -cp /tmp/chapter06-build.trQQ36/out PoolLab
+task 1: started a new worker   (workers 1, queued 0)
+task 2: started a new worker   (workers 2, queued 0)
+task 3: queued   (workers 2, queued 1)
+task 4: queued   (workers 2, queued 2)
+task 5: queued   (workers 2, queued 3)
+task 6: started a new worker   (workers 3, queued 3)
+task 7: started a new worker   (workers 4, queued 3)
+task 8: REJECTED
+releasing the tasks:
+   task 1 ran on pool-1-thread-1
+   task 7 ran on pool-1-thread-4
+   task 2 ran on pool-1-thread-2
+   task 5 ran on pool-1-thread-2
+   task 3 ran on pool-1-thread-1
+   task 6 ran on pool-1-thread-3
+   task 4 ran on pool-1-thread-4
+a Callable's result, through its Future: 42
+a task's exception, through its Future: java.lang.IllegalStateException: inside the task

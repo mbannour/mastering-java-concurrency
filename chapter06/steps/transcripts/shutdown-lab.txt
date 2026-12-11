@@ -1,0 +1,4 @@
+$ java -cp /tmp/chapter06-build.trQQ36/out ShutdownLab
+three tasks submitted: 1 running, 2 queued, 3 resources open
+after shutdownNow(): 2 tasks handed back, 2 resources still open
+after releasing the tasks that never ran: 0 resources open

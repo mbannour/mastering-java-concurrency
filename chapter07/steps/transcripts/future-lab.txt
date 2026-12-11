@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter07-build.WZR3Jq/out FutureLab
+get(200 ms) timed out; the task is done: false
+cancel(true) returned true
+   the Future is done: true; the task has finished cleaning up: false
+   half a second later, cleanup finished: true

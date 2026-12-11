@@ -1,0 +1,2 @@
+$ for i in 1 2 3 4 5; do curl -s -o /dev/null -w '%{http_code} ' http://127.0.0.1:38688/limited; done; echo
+200 200 200 429 429 

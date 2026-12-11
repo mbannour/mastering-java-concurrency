@@ -1,0 +1,3 @@
+$ jcmd 356986 Thread.print | grep -A1 loom-connection
+"loom-connection-0" #28 [357013] prio=5 os_prio=0 cpu=6.48ms elapsed=0.54s tid=0x000074fd341a6960 nid=357013 runnable  [0x000074fd013fd000]
+   java.lang.Thread.State: RUNNABLE

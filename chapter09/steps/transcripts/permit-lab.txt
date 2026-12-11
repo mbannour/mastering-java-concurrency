@@ -1,0 +1,6 @@
+$ java -cp /tmp/chapter09-build.tYJl8m/out PermitLab
+permit released when the future completes:
+  cancelled while the work is running; permits available: 1
+AsyncWork, permit released when the work ends:
+  cancelled while the work is running; permits available: 0
+  after the work has ended; permits available: 1

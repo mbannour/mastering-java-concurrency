@@ -1,0 +1,4 @@
+$ java -cp /tmp/chapter05-build.yfZ5eV/out LostUpdateLab
+plain++ twice a million times: 1753148   (246852 lost)
+read, wait for the other, write: 1
+incrementAndGet from two threads: 2

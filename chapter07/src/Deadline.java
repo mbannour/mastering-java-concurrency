@@ -1,6 +1,6 @@
 import java.net.SocketTimeoutException;
 import java.util.concurrent.TimeUnit;
-
+/** Monotonic elapsed-time budget, shared by successive operations. */
 record Deadline(long start, long budget) {
   static Deadline after(long duration, TimeUnit unit) {
     if (duration <= 0) throw new IllegalArgumentException();

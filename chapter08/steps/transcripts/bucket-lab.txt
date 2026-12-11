@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter08-build.ajZ6i8/out BucketLab
+at 0 ms, five requests:      pass pass pass refuse refuse
+250 ms later, one request:   refuse
+500 ms later, two requests:  pass refuse
+a minute later, five requests: pass pass pass refuse refuse

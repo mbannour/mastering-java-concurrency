@@ -1,0 +1,3 @@
+$ java -XX:ActiveProcessorCount=2 -cp /tmp/chapter09-build.tYJl8m/out ComposeLab | grep thenApplyAsync
+thenApplyAsync ran on:       a new thread (the common pool is too small here)
+thenApplyAsync(f, mine) on:  my-executor
