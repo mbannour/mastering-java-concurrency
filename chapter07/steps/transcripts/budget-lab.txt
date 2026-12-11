@@ -1,0 +1,5 @@
+$ java -cp /tmp/chapter07-build.WZR3Jq/out BudgetLab
+a 200 ms timeout per stage: all three ran, 450 ms in total
+one 300 ms deadline: stage 1 may use 200 ms
+one 300 ms deadline: stage 2 may use 149 ms
+one 300 ms deadline: stage 3 refused, no time left

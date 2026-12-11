@@ -1,0 +1,5 @@
+$ { for i in 1 2 3; do curl -s -o /dev/null -w 'report: %{http_code} after %{time_total} s\n' http://127.0.0.1:38760/report & done; sleep 0.2; curl -s -o /dev/null -w 'health: %{http_code} after %{time_total} s\n' http://127.0.0.1:38760/health; wait; } | sort
+health: 200 after 1.339427 s
+report: 200 after 1.538036 s
+report: 200 after 1.538114 s
+report: 200 after 1.538380 s

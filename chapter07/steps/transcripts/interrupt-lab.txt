@@ -1,0 +1,7 @@
+$ java -cp /tmp/chapter07-build.WZR3Jq/out InterruptLab
+   InterruptedException; flag afterwards: false
+sleeps, and returns when interrupted   : stopped
+sleeps in a loop, and swallows it      : STILL RUNNING 500 ms after interrupt()
+sleeps in a loop, restores the flag    : stopped
+computes, never checks                 : STILL RUNNING 500 ms after interrupt()
+computes, checks the flag as it goes   : stopped

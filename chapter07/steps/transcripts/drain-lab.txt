@@ -1,0 +1,10 @@
+$ java -cp /tmp/chapter07-build.WZR3Jq/out DrainLab
+A handler that finishes during the grace period:
+   shutdownGracefully returned true after 0.0 s
+   the client received: HTTP/1.1 200 OK
+A handler that waits, and stops when interrupted:
+   shutdownGracefully returned true after 0.0 s
+   the client received: end of stream, no reply
+A handler that ignores interruption:
+   shutdownGracefully returned false after 1.0 s
+   the client received: end of stream, no reply

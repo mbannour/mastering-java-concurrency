@@ -1,0 +1,5 @@
+$ curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:41248/health
+curl: (52) Empty reply from server
+   (after 1.722367 s)
+$ curl -sS -w '\n' http://127.0.0.1:41248/stats
+expired=1 rejected=0
