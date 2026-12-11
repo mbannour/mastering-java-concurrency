@@ -1,0 +1,3 @@
+$ java -cp out CasLab
+get() then incrementAndGet(), 200 runs: highest count 502 (limit 500)
+compareAndSet loop, 200 runs:  highest count 500 (limit 500)

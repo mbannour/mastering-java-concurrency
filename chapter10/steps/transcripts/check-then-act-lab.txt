@@ -1,0 +1,3 @@
+$ java -cp out CheckThenActLab
+concurrent set, capacity 1, check then add: size 2
+SessionRegistry, capacity 1: size 1, outcomes [CREATED, FULL]

@@ -1,0 +1,4 @@
+$ java -cp out ThreadLocalLab
+no cleanup:  the next request on that worker sees user = alice
+with finally: the next request on that worker sees user = null
+set on the submitting thread, read inside a pool task:  user = null

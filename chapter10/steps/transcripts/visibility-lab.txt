@@ -1,0 +1,3 @@
+$ java -cp out VisibilityLab
+plain field:    main wrote stop = true; three seconds later the worker is STILL SPINNING
+volatile field: main wrote stop = true; the worker stopped within 1 ms
