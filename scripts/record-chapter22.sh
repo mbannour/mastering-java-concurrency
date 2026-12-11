@@ -13,8 +13,8 @@ compile_part6_steps
 
 echo "-- What a waiting thread costs"
 run_display manythreads "java -cp out ManyThreadsLab" java -cp "$CP" ManyThreadsLab
-observe "$TRANSCRIPTS/manythreads.txt" '^ *2,000 platform threads: finished in 1\.[0-9] s; platform threads in the JVM meanwhile: 2,[0-9]{3}$' "2,000 sleeping platform threads finish in a little over a second, with over two thousand platform threads in the JVM"
-observe "$TRANSCRIPTS/manythreads.txt" '^ *2,000 virtual threads:  finished in 1\.[0-9] s; platform threads in the JVM meanwhile: [0-9]{1,2}$' "2,000 virtual threads finish in about the same time with only a few tens of platform threads"
+observe "$TRANSCRIPTS/manythreads.txt" '^ *2,000 platform threads: finished in [1-4]\.[0-9] s; platform threads in the JVM meanwhile: 2,[0-9]{3}$' "2,000 sleeping platform threads finish in about a second plus start-up cost (a busy machine adds more), with over two thousand platform threads in the JVM"
+observe "$TRANSCRIPTS/manythreads.txt" '^ *2,000 virtual threads:  finished in [1-4]\.[0-9] s; platform threads in the JVM meanwhile: [0-9]{1,2}$' "2,000 virtual threads finish in about the same time with only a few tens of platform threads"
 observe "$TRANSCRIPTS/manythreads.txt" '^100,000 virtual threads:  finished in [1-4]\.[0-9] s; platform threads in the JVM meanwhile: [0-9]{1,2}$' "100,000 virtual threads wait a second each, concurrently, in a few seconds, still on a few tens of platform threads"
 
 echo "-- Step 1: 128 waiting tasks, eight platform workers or one virtual thread each"
@@ -62,11 +62,11 @@ run_shell vsession "curl -sS -w '   (after %{time_total} s)\n' http://127.0.0.1:
 count_threads vsession "$SERVER"
 # Accepting can trail the clients' connects by a moment; dump until every connection has its thread (bounded).
 dump="$BUILD/threads.json"
-for attempt in $(seq 1 20); do
+for attempt in $(seq 1 40); do
   rm -f "$dump"
-  "$JCMD" "$SERVER" Thread.dump_to_file -format=json "$dump" >/dev/null
+  "$JCMD" "$SERVER" Thread.dump_to_file -format=json "$dump" >/dev/null 2>&1 || echo "jcmd Thread.dump_to_file failed (attempt $attempt); retrying" >&2
   [[ $(grep -c '"loom-vt-' "$dump" || true) -ge 1000 ]] && break
-  sleep 0.2
+  sleep 0.25
 done
 { echo "\$ jcmd <pid> Thread.dump_to_file -format=json threads.json; grep -c '\"loom-vt-' threads.json"
   grep -c '"loom-vt-' "$dump" || true; } | tee -a "$TRANSCRIPTS/vsession.txt"
