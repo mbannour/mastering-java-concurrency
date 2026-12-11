@@ -1,0 +1,85 @@
+name: Java 21 and 25 book companion CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: JDK ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Java version and lab dependencies
+        run: |
+          java -version
+          javac -version
+          sudo apt-get update
+          sudo apt-get install -y netcat-openbsd curl
+      - name: Require complete manuscript companion
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d source || { echo "::error::Missing final source/ tree; import the author's complete repository package."; exit 1; }
+          test -f scripts/run-tests.sh
+          for n in {01..26}; do
+            test -d "chapter$n/steps"
+            test -f "scripts/record-chapter$n.sh"
+          done
+      - name: Compile stable Java sources (Java 21 baseline)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out-ci
+          javac --release 21 -Xlint:all -Werror -d out-ci source/*.java
+      - name: Compile with Java 25 target
+        if: matrix.java == '25'
+        run: |
+          mkdir -p out25-ci
+          javac --release 25 -Xlint:all -Werror -d out25-ci source/*.java
+      - name: Run companion regression suite
+        run: bash scripts/run-tests.sh
+      - name: Run all chapter recording scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in {01..26}; do
+            echo "::group::Chapter $n"
+            timeout 180 bash "scripts/record-chapter$n.sh"
+            echo "::endgroup::"
+          done
+      - name: Compile and run version-specific examples
+        shell: bash
+        env:
+          JDK_VERSION: ${{ matrix.java }}
+        run: |
+          set -euo pipefail
+          for root in source/preview preview; do
+            dir="$root/java$JDK_VERSION"
+            if [[ -d "$dir" ]]; then
+              mkdir -p out-preview-ci
+              if [[ "$JDK_VERSION" == 21 ]]; then
+                javac --enable-preview --release 21 -d out-preview-ci "$dir/Preview21.java" "$dir/Context21.java"
+                timeout 60 java --enable-preview -cp out-preview-ci Preview21
+                timeout 60 java --enable-preview -cp out-preview-ci Context21
+              else
+                javac --enable-preview --release 25 -d out-preview-ci "$dir/Preview25.java"
+                timeout 60 java --enable-preview -cp out-preview-ci Preview25
+                javac --release 25 -d out-preview-ci "$dir/ScopedStable25.java"
+                timeout 60 java -cp out-preview-ci ScopedStable25
+              fi
+              exit 0
+            fi
+          done
+          echo "::error::Missing version-specific example directory"
+          exit 1
