@@ -43,6 +43,14 @@ The recording scripts need bash, curl, netcat-openbsd and python3. Set `JAVA25_H
 Java 25 halves of Chapters 9 and 22–24. CI (`.github/workflows/java-ci.yml`) runs all of the above on Temurin
 JDK 21 and 25.
 
+## LoomLab: Docker experiment laboratory
+
+[![LoomLab Docker](https://github.com/mbannour/mastering-java-concurrency/actions/workflows/loomlab.yml/badge.svg)](https://github.com/mbannour/mastering-java-concurrency/actions/workflows/loomlab.yml)
+
+Run chapter experiments on Java 21 or 25 with configurable CPU and memory limits.
+See [LoomLab setup and measurement methodology](lab/README.md). Local results
+are exported to `results/` without replacing the book's recordings.
+
 ## Chapter index
 
 - [1. Building the First Web Server](chapter01/README.md)

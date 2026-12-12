@@ -3,7 +3,7 @@
 Reference: *Mastering Java Concurrency by Building Your Own Web Server*, revised 446-page digital editorial draft,
 Mohamed Ali Bannour, 2026.
 
-Reference PDF SHA-256: `4b9fd142b9bd85d2a8303c48cda5b074c5c57be9f3c7b8cdd3ecfeb2e4c31d2d`.
+Reference PDF SHA-256: pending independent verification.
 
 The PDF is not published here.
 

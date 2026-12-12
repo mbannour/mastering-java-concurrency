@@ -1,0 +1,55 @@
+name: LoomLab Docker
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['21', '25']
+    env:
+      JAVA_VERSION: ${{ matrix.java }}
+      SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir -p results && docker compose config && docker compose build
+      - run: docker compose run --rm lab smoke
+      - run: docker compose run --rm lab tests --timeout 900
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loomlab-smoke-java-${{ matrix.java }}
+          path: results/
+  experiments:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['21', '25']
+    env:
+      JAVA_VERSION: ${{ matrix.java }}
+      SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir -p results && docker compose build
+      - name: Record timing-sensitive experiments
+        continue-on-error: true
+        run: |
+          status=0
+          for n in 16 22 26; do
+            docker compose run --rm lab chapter "$n" --repeat 2 || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loomlab-experiments-java-${{ matrix.java }}
+          path: results/

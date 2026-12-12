@@ -1,0 +1,11 @@
+.git
+results
+build
+out
+out-ci
+out25-ci
+out-preview-ci
+target
+**/*.class
+**/*.jfr
+**/__pycache__
