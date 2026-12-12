@@ -39,6 +39,10 @@ public class ConcurrentTest {
           String reply = PoolTest.response(fast);
           check(reply.startsWith("HTTP/1.1 200 OK") && reply.endsWith("UP"), "fast response");
         }
+        // The client sees EOF when the fast handler closes its socket, which happens just
+        // before that connection leaves the registry; wait briefly for the deregistration.
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
+        while (server.active() > 1 && System.nanoTime() < deadline) Thread.sleep(5);
         check(release.getCount() == 1 && server.active() == 1, "slow handler still blocked");
         System.out.println("PASS fast HTTP response while slow handler remains blocked");
 
